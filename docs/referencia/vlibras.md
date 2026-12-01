@@ -39,7 +39,7 @@ um ajuste localizado no loader, sem folha de estilos dentro do shadow DOM.
 O widget e seu estado permanecem no documento ao navegar entre home, busca,
 trabalhos e perfis. Não há listener de Router para destruir/recriar instâncias.
 O widget oficial captura cliques no corpo do documento, incluindo textos
-renderizados depois da navegação. O prefixo `/dspace` permanece sob controle
+renderizados depois da navegação. O prefixo `/repositorio` permanece sob controle
 do DSpace; as URLs absolutas do VLibras não dependem do `base href`.
 
 ## Idiomas e PDF

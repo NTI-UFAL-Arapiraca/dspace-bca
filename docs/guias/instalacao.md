@@ -56,7 +56,7 @@ publicada no GHCR.
 Antes:
 
 - [ ] Porta 80 livre para o proxy interno; proxy institucional com TLS
-      encaminhando `/dspace/` e `/dspace-server/`.
+      encaminhando `/repositorio/` e `/repositorio-server/`.
 - [ ] Pasta SAF e arquivo GeoLite2 City existentes no servidor.
 - [ ] Rede `172.23.0.0/24` sem conflito com o host ou VPN.
 - [ ] Backup consistente de banco e assetstore, com restauração testada, se
@@ -91,8 +91,8 @@ DSPACE_ANGULAR_TAG=dspace-10.1
 ```
 
 Use o domínio real em `DSPACE_PUBLIC_ORIGIN`, `DSPACE_UI_URL`,
-`DSPACE_SERVER_URL` e `DSPACE_REST_HOST`; a interface usa `/dspace` e o
-backend `/dspace-server`. Significados na
+`DSPACE_SERVER_URL` e `DSPACE_REST_HOST`; a interface usa `/repositorio` e o
+backend `/repositorio-server`. Significados na
 [referência de URLs](../referencia/implantacao.md#urls-públicas-e-proxy-institucional).
 
 ### 3. Validar, baixar as imagens e iniciar
@@ -122,7 +122,7 @@ docker compose --env-file .env -p d10 \
   logs --tail=80 dspace dspace-angular dspace-proxy
 
 curl --fail -H 'Host: repo.interno.example.org' \
-  -H 'X-Forwarded-Proto: https' http://localhost:80/dspace-server/api
+  -H 'X-Forwarded-Proto: https' http://localhost:80/repositorio-server/api
 ```
 
 Troque o domínio ilustrativo e confira também as URLs públicas da interface e

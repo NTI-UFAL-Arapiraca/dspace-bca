@@ -90,16 +90,16 @@ lote e ser gravável pelo DSpace, para os mapfiles.
 Troque o domínio ilustrativo pelo real:
 
 ```bash
-curl --fail https://repo.interno.example.org/dspace/robots.txt
-curl --fail https://repo.interno.example.org/dspace/sitemap_index.xml
-curl --fail https://repo.interno.example.org/dspace/sitemap_index.html
-curl --fail 'https://repo.interno.example.org/dspace-server/oai/request?verb=Identify'
+curl --fail https://repo.interno.example.org/repositorio/robots.txt
+curl --fail https://repo.interno.example.org/repositorio/sitemap_index.xml
+curl --fail https://repo.interno.example.org/repositorio/sitemap_index.html
+curl --fail 'https://repo.interno.example.org/repositorio-server/oai/request?verb=Identify'
 ```
 
 - [ ] Título e metadados no HTML de uma página de item (SSR).
 - [ ] Busca, idioma dos resumos, login, upload e e-mail.
 - [ ] PDF público acessível e PDF embargado protegido, com acesso anônimo.
-- [ ] GeoIP em `/dspace/health` e logs dos serviços sem erros.
+- [ ] GeoIP em `/repositorio/health` e logs dos serviços sem erros.
 
 **Local (CORS e SEO).** Abra a interface por `http://localhost:4000`, sem
 misturar URLs de produção, e confira:
@@ -134,7 +134,7 @@ git diff --check
 ```
 
 Confira que somente o proxy publica a porta 80. Mudanças no Nginx exigem
-`nginx -t` na imagem fixada e testes de `/dspace/` e `/dspace-server/`.
+`nginx -t` na imagem fixada e testes de `/repositorio/` e `/repositorio-server/`.
 `config --quiet` não verifica DNS, TLS, SMTP nem permissões nos volumes.
 Responsabilidades de cada componente na
 [referência de implantação](../referencia/implantacao.md).
