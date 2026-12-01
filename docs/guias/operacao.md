@@ -93,7 +93,7 @@ Troque o domínio ilustrativo pelo real:
 curl --fail https://repo.interno.example.org/repositorio/robots.txt
 curl --fail https://repo.interno.example.org/repositorio/sitemap_index.xml
 curl --fail https://repo.interno.example.org/repositorio/sitemap_index.html
-curl --fail 'https://repo.interno.example.org/repositorio-server/oai/request?verb=Identify'
+curl --fail 'https://repo.interno.example.org/repositorio-api/oai/request?verb=Identify'
 ```
 
 - [ ] Título e metadados no HTML de uma página de item (SSR).
@@ -134,7 +134,7 @@ git diff --check
 ```
 
 Confira que somente o proxy publica a porta 80. Mudanças no Nginx exigem
-`nginx -t` na imagem fixada e testes de `/repositorio/` e `/repositorio-server/`.
+`nginx -t` na imagem fixada e testes de `/repositorio/` e `/repositorio-api/`.
 `config --quiet` não verifica DNS, TLS, SMTP nem permissões nos volumes.
 Responsabilidades de cada componente na
 [referência de implantação](../referencia/implantacao.md).

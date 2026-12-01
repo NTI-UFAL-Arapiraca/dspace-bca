@@ -13,7 +13,7 @@ os arquivos XML e HTML gerados.
 A produção combina `docker-compose-dist.yml`, `docker-compose-rest.yml` e
 `docker-compose-prod.yml`. Somente `dspace-proxy` publica a porta 80. O proxy
 institucional termina TLS e preserva `Host` e `X-Forwarded-*` até o backend.
-Na rota REST, o proxy interno também envia `X-Forwarded-Prefix: /repositorio-server`
+Na rota REST, o proxy interno também envia `X-Forwarded-Prefix: /repositorio-api`
 para informar o prefixo público removido antes de encaminhar ao contexto
 interno `/server/`.
 Certificados e porta 443 pertencem ao proxy institucional.
@@ -21,10 +21,10 @@ Certificados e porta 443 pertencem ao proxy institucional.
 | Caminho público | Destino interno |
 | --- | --- |
 | `/repositorio/` | `dspace-angular:4000`, preservando o prefixo |
-| `/repositorio-server/` | `dspace:8080/server/`, substituindo o prefixo |
+| `/repositorio-api/` | `dspace:8080/server/`, substituindo o prefixo |
 
-A API fica em `/repositorio-server/api`; OAI-PMH, em
-`/repositorio-server/oai/request`. A rede de produção usa `172.23.0.0/24`, e o
+A API fica em `/repositorio-api/api`; OAI-PMH, em
+`/repositorio-api/oai/request`. A rede de produção usa `172.23.0.0/24`, e o
 backend confia no prefixo `172.23.0`. Uma troca de faixa exige recriar a rede
 preservando os volumes e atualizar o prefixo confiável.
 
@@ -43,11 +43,11 @@ funciona na rede interna. Suponha que, nesta fase, os usuários acessem
 | --- | --- | --- |
 | `DSPACE_PUBLIC_ORIGIN` | `https://repo.interno.example.org` | Origem autorizada no CORS da API, sem caminho. |
 | `DSPACE_UI_URL` | `https://repo.interno.example.org/repositorio` | URL da interface exibida ao usuário e usada em links, e-mails e sitemaps. |
-| `DSPACE_SERVER_URL` | `https://repo.interno.example.org/repositorio-server` | URL pública do backend, incluindo API e OAI-PMH. |
+| `DSPACE_SERVER_URL` | `https://repo.interno.example.org/repositorio-api` | URL pública do backend, incluindo API e OAI-PMH. |
 | `DSPACE_REST_HOST` | `repo.interno.example.org` | Hostname da API no navegador, sem `https://` nem caminho. |
 
 Essas URLs não devem terminar em `/`. O proxy geral encaminha os caminhos
-`/repositorio` e `/repositorio-server` para **outro nome**, que identifica a máquina DSpace
+`/repositorio` e `/repositorio-api` para **outro nome**, que identifica a máquina DSpace
 na rede entre servidores: `http://dspace-host.interno.example.org:80` no
 exemplo. Esse destino é configurado somente no proxy geral; não pertence ao
 `.env` do DSpace. Não use como destino o próprio nome que resolve para o
@@ -65,7 +65,7 @@ acessível aos usuários oferecer somente HTTP nesta fase, configure:
 ```dotenv
 DSPACE_PUBLIC_ORIGIN=http://repo.interno.example.org
 DSPACE_UI_URL=http://repo.interno.example.org/repositorio
-DSPACE_SERVER_URL=http://repo.interno.example.org/repositorio-server
+DSPACE_SERVER_URL=http://repo.interno.example.org/repositorio-api
 DSPACE_REST_HOST=repo.interno.example.org
 DSPACE_REST_SSL=false
 DSPACE_REST_PORT=80
@@ -90,7 +90,7 @@ existente. Preserve os volumes de dados ao fazer essa operação.
 Exemplo de integração no Nginx do proxy geral externo:
 
 ```nginx
-location ~ ^/(repositorio|repositorio-server)(/|$) {
+location ~ ^/(repositorio|repositorio-api)(/|$) {
     proxy_pass http://dspace-host.interno.example.org:80;
     client_max_body_size 2g;
     proxy_read_timeout 300s;

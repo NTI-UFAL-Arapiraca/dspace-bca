@@ -33,7 +33,7 @@ services:
       DSPACE_REST_SSL: "${DSPACE_REST_SSL:-true}"
       DSPACE_REST_HOST: ${DSPACE_REST_HOST:?Defina DSPACE_REST_HOST com o hostname publico da API}
       DSPACE_REST_PORT: "${DSPACE_REST_PORT:-443}"
-      DSPACE_REST_NAMESPACE: /repositorio-server
+      DSPACE_REST_NAMESPACE: /repositorio-api
   dspace-proxy:
     image: docker.io/library/nginx:1.30.5-alpine3.24@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94
     restart: unless-stopped
