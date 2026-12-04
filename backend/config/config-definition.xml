@@ -46,6 +46,9 @@
              environment overrides; this file overrides only upstream defaults. -->
         <properties fileName="people-authority.cfg" throwExceptionOnMissing="true" encoding="UTF-8"/>
 
+        <!-- Administrative attachments stay readable by administrators only. -->
+        <properties fileName="administrative-files.cfg" throwExceptionOnMissing="true" encoding="UTF-8"/>
+
         <!-- Load our dspace.cfg (which in turn loads all module configs via "include=" statements) -->
         <!-- Check for reload every 5 seconds (5,000ms) -->
         <properties fileName="dspace.cfg" throwExceptionOnMissing="true" encoding="UTF-8" config-reload="true"

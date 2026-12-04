@@ -1,6 +1,17 @@
 <ng-container *ngVar="(breadcrumbs$ | async) as breadcrumbs">
   @if ((showBreadcrumbs$ | async)) {
-    <nav aria-label="breadcrumb" class="nav-breadcrumb">
+    <nav aria-label="breadcrumb" class="nav-breadcrumb" [class.has-parent]="breadcrumbs?.length > 1">
+      <!-- Phones (RFC 0027): a single back link to the parent level. The coat
+           of arms already leads home, so pages right under it show nothing. -->
+      @if (breadcrumbs?.length > 1) {
+        @let parent = breadcrumbs[breadcrumbs.length - 2];
+        <div class="container breadcrumb-back">
+          <a [routerLink]="parent.url">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            <span class="text-truncate">{{ parent.text | translate }}</span>
+          </a>
+        </div>
+      }
       <ol class="container breadcrumb my-0">
         <ng-container
           *ngTemplateOutlet="breadcrumbs?.length > 0 ? breadcrumb : activeBreadcrumb; context: {text: 'home.breadcrumbs', url: '/home'}"></ng-container>

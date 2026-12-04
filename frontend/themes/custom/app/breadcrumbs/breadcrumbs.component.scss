@@ -2,38 +2,40 @@ li.breadcrumb-omission {
   display: none;
 }
 
+.breadcrumb-back {
+  display: none;
+}
+
 @media (max-width: 767.98px) {
+  :host {
+    display: block;
+  }
+
   .breadcrumb {
-    flex-wrap: nowrap;
-  }
-
-  li.breadcrumb-item {
-    min-width: 0;
-
-    &::before {
-      flex-shrink: 0;
-    }
-  }
-
-  li.breadcrumb-intermediate {
     display: none;
   }
 
-  li.breadcrumb-omission {
-    display: flex;
+  // Without a parent level the nav has nothing to show on phones.
+  .nav-breadcrumb:not(.has-parent) {
+    display: none;
   }
 
-  li.breadcrumb-item:first-child,
-  li.breadcrumb-omission {
-    flex-shrink: 0;
-  }
+  .breadcrumb-back {
+    display: block;
 
-  li.breadcrumb-item.active {
-    flex: 1 1 auto;
-  }
+    a {
+      display: inline-flex;
+      gap: 0.25rem;
+      align-items: center;
+      max-width: 100%;
+      min-height: 44px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
 
-  .breadcrumb-item-limiter {
-    min-width: 0;
-    max-width: 100%;
+    i {
+      font-size: 0.75rem;
+    }
   }
 }

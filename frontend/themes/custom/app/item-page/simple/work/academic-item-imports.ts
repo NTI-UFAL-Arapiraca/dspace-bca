@@ -19,8 +19,10 @@ import { MultilingualAbstractsComponent } from '../abstracts/multilingual-abstra
 import { AcademicMetadataLinkComponent } from '../item-types/untyped-item/academic-metadata-link.component';
 import { LocalizedItemPageDateFieldComponent } from '../item-types/untyped-item/date/localized-item-page-date-field.component';
 import { PdfPreviewComponent } from '../pdf-preview/pdf-preview.component';
+import { WorkCitationComponent } from './citation/work-citation.component';
 import { WorkAccessComponent } from './work-access.component';
 import { WorkContextComponent } from './work-context.component';
+import { WorkGraduateProgramComponent } from './work-graduate-program.component';
 import { WorkKeywordsComponent } from './work-keywords.component';
 import { WorkLanguageComponent } from './work-language.component';
 
@@ -50,7 +52,9 @@ export const ACADEMIC_ITEM_IMPORTS = [
   ThemedResultsBackButtonComponent,
   TranslateModule,
   WorkAccessComponent,
+  WorkCitationComponent,
   WorkContextComponent,
+  WorkGraduateProgramComponent,
   WorkKeywordsComponent,
   WorkLanguageComponent,
 ];

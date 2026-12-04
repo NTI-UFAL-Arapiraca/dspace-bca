@@ -46,9 +46,10 @@ que os busca pelo link HAL de conteúdo. Apenas callbacks e bytes atravessam a
 ponte entre janelas de mesma origem; URLs da API e tokens não entram no iframe.
 Copiar cada trecho para um buffer do iframe antes de entregá-lo ao worker,
 pois o PDF.js valida o realm de `ArrayBuffer`. Não há Blob do arquivo completo.
-Trocar de aba, fechar a visualização ou sair da página cancela os pedidos e o leitor.
+Trocar de aba, cancelar o carregamento ou sair da página encerra o leitor e os pedidos.
 Conforme a [RFC 0019](0019-cache-de-intervalos-dos-pdfs.md), os trechos completos
-permanecem em memória entre trocas de aba e ao fechar/reabrir na mesma visita.
+permanecem em memória entre trocas de aba e ao retomar o carregamento na mesma
+visita.
 Não se alteram políticas, cabeçalhos, exposição de metadados ou contratos REST.
 Arquivos restritos continuam usando o fluxo oficial de download/solicitação de
 cópia por `ThemedFileDownloadLinkComponent`. Autorizações especiais de cópia
@@ -76,14 +77,13 @@ Não emitir pedidos extras de conteúdo apenas para produzir eventos de uso.
 Os títulos do tema usam peso 500; o cabeçalho do leitor usa 18 px e espaçamento
 compacto, seguindo o pedido de uma apresentação menos pesada.
 
-As ações de cancelar/fechar a visualização e baixar o PDF ficam no cabeçalho
-“Leia o trabalho”, junto à descrição introdutória. A faixa com o nome do arquivo
-selecionado é removida; a aba ativa identifica a seleção. O nome completo
-permanece acessível na aba, no iframe e no link de download. No celular, as
-ações podem ocupar outra linha dentro do mesmo cabeçalho. Os dois controles
-usam o mesmo tamanho e formato, preenchidos em vermelho para cancelar/fechar e
-azul para baixar. O tamanho do arquivo aparece na abertura opcional para apoiar
-a escolha de carregar o arquivo.
+O ícone azul de download fica no cabeçalho “Leia o trabalho”, junto à
+descrição introdutória. Durante o carregamento, o cabeçalho também oferece um
+botão vermelho para cancelar. A aba ativa identifica o arquivo selecionado.
+O nome completo permanece acessível na aba, no iframe e no link de download.
+No celular, as ações podem ocupar outra linha dentro do mesmo cabeçalho.
+O tamanho do arquivo aparece na abertura opcional para apoiar a escolha de
+carregar o arquivo.
 
 As abas do leitor usam um controle segmentado sobre fundo neutro. A seleção
 tem preenchimento azul e texto branco, sem combinar bordas vermelhas acima e
@@ -128,9 +128,9 @@ Blocos menores reduzem a leitura excedente, sem alterar o original nem remover
 as verificações do parser. Não se garante a mesma economia para outros PDFs.
 Busca textual, impressão e download podem exigir o documento completo.
 Mostrar bytes efetivamente transferidos, sem uma porcentagem que sugira que
-o arquivo inteiro precisa ser carregado. Cancelar/fechar desmonta o iframe
-e aborta os pedidos HTTP. Reabrir inicia outro leitor, reutilizando os trechos
-completos guardados no cache da página, conforme a RFC 0019.
+o arquivo inteiro precisa ser carregado. Cancelar o carregamento desmonta o iframe
+e aborta os pedidos HTTP. Retomar o carregamento inicia outro leitor, reutilizando
+os trechos completos guardados no cache da página, conforme a RFC 0019.
 
 Exigir HTTP 206 e conferir o comprimento de cada resposta. Se `Content-Range`
 estiver exposto, validar também seus limites e o tamanho total. O DSpace local

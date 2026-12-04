@@ -25,6 +25,7 @@ Antes de alterar implantação, versões, URLs, metadados ou comportamento visí
 | `Dockerfile.angular` e `.github/workflows/deploy.yml` | Compilação e publicação da imagem Angular no GHCR. |
 | `Dockerfile.angular.dev` e `frontend/dev/` | Servidor e sincronização do tema no ambiente local. |
 | `scripts/prepare-academic.sh` e `scripts/prepare_people_collection.py` | Preparação idempotente de metadados e da coleção bibliográfica Pessoas; não importam trabalhos. |
+| `scripts/prepare_collection_levels.py` | Preenchimento inicial do nível das coleções migradas; simula por padrão. |
 | `tests/` | Verificações da configuração acadêmica e do script de preparação. |
 | `docs/` e `rfc/` | Guias, referências arquiteturais e decisões. |
 

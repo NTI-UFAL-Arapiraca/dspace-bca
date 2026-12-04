@@ -5,8 +5,9 @@
 
 ## Contexto
 
-A migração usa `dc.description.provenance` para notas internas relacionadas a
-restrição e embargo. Esse conteúdo não deve ser exposto anonimamente.
+O campo `dc.description.provenance` pode conter notas internas e deve ser
+acessível apenas à administração. A migração anterior encaminhava para ele
+parte das observações legadas por palavras-chave.
 
 ## Decisão
 
@@ -21,5 +22,6 @@ rotinas internas do DSpace.
 
 ## Consequências e validação
 
-A alteração exige recriar o container do backend, sem rebuild da imagem. O
-pipeline mantém o campo no SAF; apenas sua exposição pública é restringida.
+A alteração exige recriar o container do backend, sem rebuild da imagem.
+As observações públicas do legado passaram a ser importadas em
+`dc.description.note` conforme a [RFC 0029](0029-observacoes-publicas-do-legado.md).

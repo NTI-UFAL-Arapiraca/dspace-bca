@@ -3,8 +3,9 @@
 
 :root {
   // Folha de Rosto tokens (RFC 0026). Decorative colors never carry text.
-  --ufal-serif: #{$font-family-serif};
-  --ufal-sans: #{$font-family-sans-serif};
+  // inspect() keeps the quotes: unquoted, "Source Serif 4" is invalid CSS.
+  --ufal-serif: #{inspect($font-family-serif)};
+  --ufal-sans: #{inspect($font-family-sans-serif)};
   --ufal-paper: #{$body-bg};
   --ufal-muted: #{$body-secondary-color};
   --ufal-line: #{$border-color};

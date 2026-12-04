@@ -37,6 +37,7 @@ copiar o exemplo `people-authority.cfg.example` manualmente para o container.
 | --- | --- |
 | `backend/config/config-definition.xml` | Carrega os overrides acadêmicos e preserva o mecanismo de `local.cfg` e variáveis de ambiente. |
 | `backend/config/people-authority.cfg` | Registra a pesquisa de pessoas locais e associa os quatro papéis à mesma autoridade. Mantém `EPersonAuthority`, fornecida pela imagem. |
+| `backend/config/administrative-files.cfg` | Restringe a administradores o bundle com termos, atas e fichas do legado ([RFC 0033](../../rfc/0033-documentos-administrativos-restritos.md)). |
 | `backend/config/modules/rest.cfg` | Preserva as propriedades REST oficiais e expõe o modelo de relações para a verificação da migração. |
 | `backend/config/item-submission.xml` | Acrescenta a seção acadêmica à submissão e à edição de trabalhos. |
 | `backend/config/submission-forms.xml` | Define os controles de edição e os seletores fechados de pessoas. |
@@ -54,25 +55,38 @@ Os campos do acervo ficam assim:
 | Informação | Campo |
 | --- | --- |
 | Curso | `local.course.name` |
+| Programa de pós-graduação | `local.program.name` |
+| Código CAPES do programa | `local.program.capes` |
 | Campus | `local.campus.name` |
 | Grande área CNPq | `local.cnpq.area` |
 | Ano de publicação | `dc.date.issued` |
 | Data de defesa | `local.date.defense` |
+| Observações | `dc.description.note` |
 | Autor | `dc.contributor.author` |
 | Orientador | `dc.contributor.advisor` |
 | Coorientador | `dc.contributor.coadvisor` |
 | Avaliador da banca | `dc.contributor.referee` |
 
+A coleção tem um campo próprio e opcional, `local.collection.level`, com o
+nível do curso que ela representa. Ele agrupa a página “Cursos e coleções” e
+não se aplica aos trabalhos
+([RFC 0032](../../rfc/0032-cursos-e-colecoes-sem-arvore.md)).
+
 Curso e campus são campos de texto editáveis nesta entrega. Na página do
 trabalho, seus valores são links para a busca pública de trabalhos filtrada
-pelo valor selecionado. `local.cnpq.area` guarda a classificação legada como
+pelo valor selecionado. Na busca, a faceta de campus tem o rótulo
+“Unidade educacional”. `local.cnpq.area` guarda a classificação legada como
 código e nome, por exemplo `1.00.00.00-3 Ciências exatas e da terra`, com um
 valor por categoria vinculada. O campo é editável e, na página do trabalho,
 cada valor é um link para a busca de trabalhos filtrada pela faceta `cnpq`;
 não substitui as palavras-chave de `dc.subject`. Os quatro campos
 de pessoas usam seleção de cadastro existente. Se a pessoa ainda não existir,
 a biblioteca a cadastra na coleção Pessoas e depois a seleciona no trabalho.
-Programa de pós-graduação e grau acadêmico não são deduzidos do nome do curso.
+O programa de pós-graduação e seu código CAPES são opcionais e editáveis em
+**Dados acadêmicos**. Com um código válido, a página do trabalho oferece o
+link **Ver na Plataforma Sucupira**. Na migração, somente dissertações com uma
+correspondência confirmada recebem os dois campos automaticamente.
+Veja a [RFC 0031](../../rfc/0031-programas-de-pos-graduacao.md).
 
 Nos formulários de submissão e edição, o campo repetível `dc.subject`
 sugere até dez termos do índice de assuntos. A consulta REST por prefixo
@@ -85,6 +99,24 @@ O recurso faz parte da imagem Angular de desenvolvimento e produção.
 O item distingue `dc.date.issued`, apresentado como ano de publicação, de
 `local.date.defense`, apresentado como data de defesa. A data de defesa não é
 usada como data de publicação nem como data de entrada do registro no DSpace.
+
+As observações públicas do legado são exibidas na página do trabalho e podem
+ser editadas pela biblioteca em **Observações**, na seção Dados acadêmicos.
+Notas administrativas do DSpace continuam em `dc.description.provenance`.
+
+## Citações dos trabalhos
+
+A seção **Como citar** exibe a referência bibliográfica de
+`dc.identifier.citation` quando cadastrada. **Gerar citação** usa os metadados
+do trabalho. O modal permite escolher entre estilos como ABNT, APA,
+Vancouver e Nature, gerar referências ou citações no texto em vários idiomas
+e exportar arquivos BibTeX, BibLaTeX e RIS. Os campos ausentes são indicados
+conforme o tipo de documento e a saída.
+
+TCCs podem usar o curso cadastrado em `local.course.name`. Os modelos usam
+o ano de publicação e os metadados bibliográficos disponíveis. A lista de
+lacunas é gerada na interface com base no registro entregue pela API.
+Veja a [RFC 0030](../../rfc/0030-citacoes-de-trabalhos.md).
 
 ## Relações e acervo existente
 

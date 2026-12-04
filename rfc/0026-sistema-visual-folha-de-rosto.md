@@ -68,7 +68,8 @@ solicitação de cópia explícita (D5) ficam fora desta RFC.
   A listagem dispensa miniaturas.
 - A busca `academic_works_search` exclui Person (D2) e ganha a faceta
   “Grande área CNPq” (`cnpq`, D1). Facetas e filtros ativos são reestilizados
-  sem override.
+  sem override. A faceta `campus` aparece como “Unidade educacional” na
+  busca e nos filtros ativos.
 - A home mostra números do acervo, exploração por curso, tipo e ano (facetas
   da configuração `academic_works_aggregates`, RFC 0025) e os trabalhos
   recém-adicionados, que também excluem Person.

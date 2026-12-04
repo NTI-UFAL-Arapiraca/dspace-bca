@@ -87,6 +87,7 @@ class AcademicSetupTests(unittest.TestCase):
         self.assertEqual({
             "local.course.name", "local.campus.name", "local.date.defense",
             "local.cnpq.area", "local.identifier.legacy", "local.person.degree",
+            "local.program.name", "local.program.capes", "local.collection.level",
             "dc.contributor.coadvisor", "dc.contributor.referee",
             "dc.description.note", "person.identifier.lattes",
         }, set(fields))
@@ -99,6 +100,13 @@ class AcademicSetupTests(unittest.TestCase):
             process = process_root.find(f".//submission-process[@name='{name}']")
             self.assertIn("academicDetails", [step.attrib["id"] for step in process.findall("step")])
         forms = ET.parse(ROOT / "backend/config/submission-forms.xml").getroot()
+        academic = forms.find(".//form[@name='academicDetails']")
+        program_fields = academic.findall(".//field[dc-element='program']")
+        self.assertEqual(
+            {("local", "name", "false", ""), ("local", "capes", "false", "")},
+            {tuple(field.findtext(tag) for tag in ("dc-schema", "dc-qualifier", "repeatable", "required"))
+             for field in program_fields},
+        )
         for name in ("traditionalpageone", "publicationStep", "academicDetails"):
             fields = forms.find(f".//form[@name='{name}']").findall(".//field")
             for field in fields:

@@ -17,6 +17,11 @@
   font-size: 0.84375rem;
 }
 
+.work-result__full {
+  display: grid;
+  gap: 0.375rem;
+}
+
 .work-result__type {
   padding: 0.3125rem 0.625rem;
   color: var(--bs-link-hover-color);
@@ -54,8 +59,213 @@
   margin-inline-end: 0.875rem;
 }
 
-@media (max-width: 575.98px) {
+// Compact card parts exist in the DOM for every width but only show on phones.
+.work-result__byline, .work-result__toggle, .work-result__details {
+  display: none;
+}
+
+// Phones (RFC 0027, card A): a framed card with type and access on top, the
+// title in up to three lines and one line of authorship and year. Advisors,
+// course, campus and the abstract excerpt wait behind "Mais detalhes".
+@media (max-width: 767.98px) {
+  .work-result {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+    padding: 0.875rem 1rem 0.25rem;
+    color: var(--bs-body-color);
+    background: var(--ufal-surface);
+    border: 1px solid var(--ufal-line);
+    border-radius: 10px;
+  }
+
+  .work-result__year, .work-result__full {
+    display: none;
+  }
+
+  .work-result__meta {
+    min-width: 0;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 26px;
+
+    ds-badges {
+      flex: none;
+      margin-inline-start: auto;
+    }
+  }
+
+  .work-result__type {
+    overflow: hidden;
+    min-width: 0;
+    padding: 0;
+    color: var(--ufal-muted);
+    background: none;
+    border-radius: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    & + & {
+      display: none;
+    }
+  }
+
   .work-result__title {
-    font-size: 1.15625rem;
+    font-size: 1.0625rem;
+    line-height: 1.32;
+
+    .item-list-title {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+    }
+  }
+
+  // Names may shorten with an ellipsis; "e outros N" and the year never do.
+  .work-result__byline {
+    display: flex;
+    align-items: baseline;
+    min-width: 0;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .work-result__authors {
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .work-result__tail {
+    flex: none;
+    color: var(--ufal-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: pre;
+  }
+
+  .work-result__details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.375rem;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--ufal-line);
+    font-size: 0.84375rem;
+    line-height: 1.45;
+
+    dl {
+      display: grid;
+      grid-template-columns: 6rem minmax(0, 1fr);
+      gap: 0.375rem 0.75rem;
+      margin: 0;
+    }
+
+    dt {
+      color: var(--ufal-muted);
+      font-weight: 400;
+    }
+
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .work-result__excerpt, .work-result__no-excerpt {
+    margin: 0;
+    color: var(--ufal-muted);
+    line-height: 1.55;
+  }
+
+  .work-result__excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .work-result__no-excerpt {
+    font-style: italic;
+  }
+
+  .work-result__open {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .work-result__toggle {
+    display: inline-flex;
+    gap: 0.375rem;
+    align-items: center;
+    justify-self: start;
+    min-height: 44px;
+    margin-inline-start: -0.5rem;
+    padding: 0 0.5rem;
+    color: var(--bs-link-color);
+    background: none;
+    border: 0;
+    border-radius: 6px;
+    font-size: 0.84375rem;
+    font-weight: 600;
+
+    &:hover {
+      background: var(--ufal-blue-soft);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--ufal-focus);
+      outline-offset: 2px;
+    }
+  }
+
+  // Access in words and icon; color only reinforces it. Restricted and
+  // embargoed works share the warning tone; embargo uses a clock.
+  :host ::ng-deep {
+    .access-status-list-element-badge {
+      display: inline-flex !important;
+      gap: 0.3125rem;
+      align-items: center;
+      margin: 0 !important;
+      padding: 0.1875rem 0.5rem !important;
+      font-size: 0.75rem !important;
+
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 0.75rem;
+        font-weight: 900;
+      }
+    }
+
+    .access-status-open-access-listelement-badge::before {
+      content: '\f3c1'; // lock-open
+    }
+
+    .access-status-restricted-listelement-badge {
+      color: var(--ufal-warn) !important;
+      background: var(--ufal-warn-soft) !important;
+
+      &::before {
+        content: '\f023'; // lock
+      }
+    }
+
+    .access-status-embargo-listelement-badge::before {
+      content: '\f017'; // clock
+      font-weight: 400;
+    }
   }
 }

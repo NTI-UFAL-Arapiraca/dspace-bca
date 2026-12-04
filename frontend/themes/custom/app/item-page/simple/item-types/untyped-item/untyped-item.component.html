@@ -67,9 +67,11 @@
     </ds-generic-item-page-field>
     <ds-work-keywords [item]="object"></ds-work-keywords>
     <ds-generic-item-page-field [item]="object"
-      [fields]="['dc.identifier.citation']"
-      [label]="'item.page.citation'">
+      [fields]="['dc.description.note']"
+      [label]="'repository.item.observations'"
+      separator="<br>">
     </ds-generic-item-page-field>
+    <ds-work-citation [item]="object"></ds-work-citation>
     @if (geospatialItemPageFieldsEnabled) {
       <ds-geospatial-item-page-field [item]="object"
                                      [label]="'item.page.places'"
@@ -92,6 +94,7 @@
     <div class="work-data">
       <ds-academic-metadata-link [item]="object" field="local.course.name" label="item.page.course">
       </ds-academic-metadata-link>
+      <ds-work-graduate-program [item]="object"></ds-work-graduate-program>
       <ds-academic-metadata-link [item]="object" field="local.campus.name" label="item.page.campus">
       </ds-academic-metadata-link>
       <ds-academic-metadata-link [item]="object" field="local.cnpq.area" label="item.page.cnpq-area">

@@ -222,3 +222,21 @@ Siga para o
 ou a [migração em produção](../../../dspace-migration/docs/guias/migracao.md#produção).
 Campos, plugins e entidades: [modelo acadêmico](../referencia/modelo-academico.md).
 Atualizações e verificação: [operação](operacao.md).
+
+## Nível das coleções
+
+A página “Cursos e coleções” agrupa cada coleção pelo nível do curso. Depois
+de criar ou importar as coleções, preencha o nível das que vieram do legado.
+O script usa as mesmas credenciais da seção anterior e, sem `--apply`, apenas
+mostra o que faria. Confira `DSPACE_API_URL` no `.env` da migração: é ele que
+define se o destino é local ou produção.
+
+```bash
+uv run --project ../dspace-migration python scripts/prepare_collection_levels.py \
+  --env-file ../dspace-migration/.env
+uv run --project ../dspace-migration python scripts/prepare_collection_levels.py \
+  --env-file ../dspace-migration/.env --apply
+```
+
+Valores já preenchidos são mantidos, e nomes não reconhecidos ficam sem nível.
+Em coleções novas, escolha o **Nível do curso** no formulário da coleção.

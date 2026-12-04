@@ -23,19 +23,65 @@
       }
     </h3>
 
-    <ds-work-contributors
-      [authors]="dso.limitedMetadata(authorMetadata, additionalMetadataLimit, placeholderFilter)"
-      [advisors]="dso.allMetadata('dc.contributor.advisor')"></ds-work-contributors>
+    <!-- Tablets and desktops: full authorship, advisors, course and campus. -->
+    <div class="work-result__full">
+      <ds-work-contributors
+        [authors]="dso.limitedMetadata(authorMetadata, additionalMetadataLimit, placeholderFilter)"
+        [advisors]="dso.allMetadata('dc.contributor.advisor')"></ds-work-contributors>
 
-    @if (ctx.courses.length || ctx.campuses.length) {
-      <p class="work-result__facts">
-        @for (course of ctx.courses; track course) {
-          <span>{{ course }}</span>
+      @if (ctx.courses.length || ctx.campuses.length) {
+        <p class="work-result__facts">
+          @for (course of ctx.courses; track course) {
+            <span>{{ course }}</span>
+          }
+          @for (campus of ctx.campuses; track campus) {
+            <span>{{ campus }}</span>
+          }
+        </p>
+      }
+    </div>
+
+    <!-- Phones (RFC 0027): one support line; the rest waits behind "Mais detalhes". -->
+    @let byline = authors;
+    @if (byline.shown.length || ctx.year) {
+      <p class="work-result__byline">
+        @if (byline.shown.length) {
+          <span class="work-result__authors">{{ byline.shown.join('; ') }}</span>
         }
-        @for (campus of ctx.campuses; track campus) {
-          <span>{{ campus }}</span>
-        }
+        <span class="work-result__tail">@if (byline.others) {&ngsp;{{ 'repository.result.and-others' | translate: { count: byline.others } }}}@if (ctx.year) {<span aria-hidden="true">&ngsp;·&ngsp;</span><span class="visually-hidden">, </span>{{ ctx.year }}}</span>
       </p>
     }
+
+    @if (detailsOpen()) {
+      <div class="work-result__details" [id]="detailsId">
+        @if (details.length) {
+          <dl>
+            @for (row of details; track row.label) {
+              <dt>{{ row.label | translate }}</dt>
+              <dd>{{ row.values.join('; ') }}</dd>
+            }
+          </dl>
+        }
+        @if (excerpt) {
+          <p class="work-result__excerpt">{{ excerpt }}</p>
+        } @else {
+          <p class="work-result__no-excerpt">{{ 'repository.result.no-abstract' | translate }}</p>
+        }
+        @if (linkType !== linkTypes.None) {
+          <a class="work-result__open" [routerLink]="[itemPageRoute]"
+            [target]="(linkType === linkTypes.ExternalLink) ? '_blank' : '_self'"
+            [attr.rel]="(linkType === linkTypes.ExternalLink) ? 'noopener noreferrer' : null">
+            {{ 'repository.result.open-work' | translate }}
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        }
+      </div>
+    }
+    <button type="button" class="work-result__toggle"
+      [attr.aria-expanded]="detailsOpen()" [attr.aria-controls]="detailsId"
+      (click)="detailsOpen.set(!detailsOpen())">
+      {{ (detailsOpen() ? 'repository.result.less-details' : 'repository.result.more-details') | translate }}
+      <i class="fas" [class.fa-chevron-up]="detailsOpen()" [class.fa-chevron-down]="!detailsOpen()" aria-hidden="true"></i>
+    </button>
   </article>
 }

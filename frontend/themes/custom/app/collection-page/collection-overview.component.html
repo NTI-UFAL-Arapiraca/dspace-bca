@@ -2,7 +2,7 @@
   @if (data.total) {
     <div class="collection-overview">
       <dl class="collection-overview__stats">
-        <div><dt>{{ 'repository.collection.works' | translate }}</dt><dd>{{ data.total | number }}</dd></div>
+        <div><dt>{{ 'repository.collection.works' | translate }}</dt><dd>{{ data.total | localNumber }}</dd></div>
         @if (data.years.length) {
           <div><dt>{{ 'repository.collection.years' | translate }}</dt>
             <dd>{{ data.years[0].year }}@if (data.years.length > 1) {–{{ data.years[data.years.length - 1].year }}}</dd></div>

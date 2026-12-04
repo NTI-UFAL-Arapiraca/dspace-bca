@@ -204,11 +204,13 @@ somente qualifiers de resumos. A decisão de exibição está na
 [RFC 0018](../../rfc/0018-resumos-publicos-em-todos-os-idiomas.md).
 
 `DSPACE_NAME` define o nome público; seu padrão é
-`Repositório Institucional da UFAL — Campus Arapiraca`. O backend expõe
+`Repositório Digital da UFAL — Campus Arapiraca`. O backend expõe
 `dspace.name` à interface, inclusive nos títulos das estatísticas. Os títulos
 das páginas e abas do navegador usam `repository.title` e
-`repository.title.prefix` nos catálogos localizados do tema; alterá-los exige
-reconstruir a imagem Angular de produção.
+`repository.title.prefix` nos catálogos localizados do tema. Uma troca de
+nome público exige recriar o serviço REST com o `DSPACE_NAME` atualizado e
+reconstruir a imagem Angular, que também contém a marca, o manifesto e o
+aviso de privacidade.
 
 ## OAI, sitemaps e GeoIP
 

@@ -15,7 +15,7 @@
         <li>
           <a class="home-courses__card" [routerLink]="['/search']" [queryParams]="courseParams(course.value)">
             <span class="home-courses__name">{{ course.label }}</span>
-            <span class="home-courses__count">{{ 'repository.home.explore.works-count' | translate: { count: course.count } }}</span>
+            <span class="home-courses__count">{{ 'repository.home.explore.works-count' | translate: { count: (course.count | localNumber) } }}</span>
           </a>
         </li>
       }
@@ -33,7 +33,7 @@
         @for (type of types; track type.label) {
           <li>
             <a [routerLink]="['/search']" [queryParams]="typeParams(type.value)">
-              <span>{{ type.label }}</span><span class="home-types__count">{{ type.count }}</span>
+              <span>{{ type.label }}</span><span class="home-types__count">{{ type.count | localNumber }}</span>
             </a>
           </li>
         }

@@ -1,7 +1,4 @@
-import {
-  AsyncPipe,
-  DecimalPipe,
-} from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -22,6 +19,7 @@ import {
 } from '../home-page/overview/home-overview.service';
 import { YearBarsComponent } from '../home-page/overview/year-bars.component';
 import { yearSeries } from '../home-page/overview/year-series';
+import { LocalNumberPipe } from '../shared/local-number.pipe';
 
 /** Works in a collection: total, years covered and works per year. */
 @Component({
@@ -30,7 +28,7 @@ import { yearSeries } from '../home-page/overview/year-series';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     AsyncPipe,
-    DecimalPipe,
+    LocalNumberPipe,
     TranslateModule,
     YearBarsComponent,
   ],

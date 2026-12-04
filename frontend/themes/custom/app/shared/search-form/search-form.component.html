@@ -22,7 +22,8 @@
   </div>
   @let filters = inPlaceSearch ? (contextFilters$ | async) : [];
   @let scopeObject = selectedScope | async;
-  <p class="search-context d-md-none" role="status" aria-atomic="true">
+  <p class="search-context d-md-none" role="status" aria-atomic="true"
+    [class.is-everywhere]="!scope">
     @if (scope) {
       <span class="d-block">
         @if (scopeObject?.uuid === scope) {

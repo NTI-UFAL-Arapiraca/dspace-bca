@@ -9,6 +9,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { map } from 'rxjs';
 
 import { workFilterParams } from '../../item-page/simple/work/work-context';
+import { LocalNumberPipe } from '../../shared/local-number.pipe';
 import { HomeOverviewService } from './home-overview.service';
 import { YearBarsComponent } from './year-bars.component';
 import { yearSeries } from './year-series';
@@ -23,6 +24,7 @@ import { yearSeries } from './year-series';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     AsyncPipe,
+    LocalNumberPipe,
     RouterLink,
     TranslateModule,
     YearBarsComponent,

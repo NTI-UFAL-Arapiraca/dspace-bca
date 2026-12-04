@@ -1,0 +1,128 @@
+<div class="container directory">
+  <header>
+    <h1>{{ 'communityList.title' | translate }}</h1>
+    <p class="directory__help">{{ 'repository.directory.help' | translate }}</p>
+  </header>
+
+  @switch (state().status) {
+    @case ('loading') {
+      <ds-loading [message]="'repository.directory.loading' | translate"></ds-loading>
+    }
+    @case ('error') {
+      <div class="directory__message" role="alert">
+        <p>{{ 'repository.directory.error' | translate }}</p>
+        <button type="button" class="btn btn-outline-primary" (click)="retry()">{{ 'repository.directory.retry' | translate }}</button>
+      </div>
+    }
+    @case ('ready') {
+      <div class="directory__filters">
+        <div class="directory__search">
+          <label for="directory-text">{{ 'repository.directory.search' | translate }}</label>
+          <div class="directory__field">
+            <i class="fas fa-search" aria-hidden="true"></i>
+            <input #field id="directory-text" type="search" class="form-control" autocomplete="off"
+              [value]="text()" (input)="text.set(field.value)"
+              [placeholder]="'repository.directory.search.placeholder' | translate">
+          </div>
+        </div>
+        @if (state().sections.length > 1) {
+          <div role="group" aria-labelledby="directory-units">
+            <div id="directory-units" class="directory__label">{{ 'repository.directory.unit' | translate }}</div>
+            <div class="directory__units">
+              <button type="button" class="btn" [class.btn-primary]="!sectionId()" [class.btn-outline-primary]="sectionId()"
+                [attr.aria-pressed]="!sectionId()" (click)="sectionId.set(null)">{{ 'repository.directory.unit.all' | translate }}</button>
+              @for (section of state().sections; track section.id) {
+                <button type="button" class="btn" [class.btn-primary]="sectionId() === section.id" [class.btn-outline-primary]="sectionId() !== section.id"
+                  [attr.aria-pressed]="sectionId() === section.id" (click)="sectionId.set(section.id)">{{ section.name }}</button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      <p class="directory__summary" role="status">
+        <span>{{ (totals().collections === 1 ? 'repository.directory.collections.one' : 'repository.directory.collections.many') | translate: { count: (totals().collections | localNumber) } }}</span>
+        @if (totals().works !== null) {
+          <span> · {{ (totals().works === 1 ? 'repository.directory.works.one' : 'repository.directory.works.many') | translate: { count: (totals().works | localNumber) } }}</span>
+        }
+      </p>
+
+      @for (section of visible(); track section.id) {
+        <section [attr.aria-labelledby]="'unit-' + section.id">
+          <div class="directory__section-head">
+            <div class="directory__section-title">
+              @if (section.parent) {
+                <p class="ufal-label">{{ section.parent }}</p>
+              }
+              <h2 [id]="'unit-' + section.id">{{ section.name }}</h2>
+              @if (section.totals.collections) {
+                <p class="directory__meta">
+                  {{ (section.totals.collections === 1 ? 'repository.directory.collections.one' : 'repository.directory.collections.many') | translate: { count: (section.totals.collections | localNumber) } }}
+                  @if (section.totals.works !== null) {
+                    · {{ (section.totals.works === 1 ? 'repository.directory.works.one' : 'repository.directory.works.many') | translate: { count: (section.totals.works | localNumber) } }}
+                  }
+                </p>
+              }
+            </div>
+            <a class="repository-text-link" [routerLink]="['/communities', section.id]"
+              [attr.aria-label]="'repository.directory.unit.page.label' | translate: { name: section.name }">
+              {{ 'repository.directory.unit.page' | translate }} <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          @for (group of section.groups; track group.id) {
+            <div class="directory__group">
+              <h3>
+                @if (group.community) {
+                  <a [routerLink]="['/communities', group.community.id]">{{ group.community.name }}</a>
+                } @else {
+                  {{ groupLabel(group) }}
+                }
+              </h3>
+              <div class="directory__list">
+                @if (group.collections.length) {
+                  <ul [class.is-collapsed]="isCollapsed(group)">
+                    @for (collection of group.collections; track collection.id) {
+                      <li>
+                        <a [routerLink]="['/collections', collection.id]">
+                          <span class="directory__name">{{ collection.name }}</span>
+                          @if (collection.works !== null) {
+                            <span class="directory__count">{{ collection.works | localNumber }}<span class="visually-hidden"> {{ (collection.works === 1 ? 'repository.directory.works.unit.one' : 'repository.directory.works.unit.many') | translate }}</span></span>
+                          }
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                  @if (isCollapsed(group)) {
+                    <button type="button" class="btn btn-outline-primary directory__more" (click)="expand(group)">
+                      {{ 'repository.directory.show-all' | translate: { count: group.collections.length } }}
+                      <span class="visually-hidden">: {{ groupLabel(group) }}, {{ section.name }}</span>
+                    </button>
+                  }
+                } @else {
+                  <p class="directory__empty">{{ 'repository.directory.empty' | translate }}</p>
+                }
+              </div>
+            </div>
+          } @empty {
+            <p class="directory__empty">{{ 'repository.directory.empty' | translate }}</p>
+          }
+        </section>
+      } @empty {
+        <div class="directory__message">
+          @if (state().sections.length) {
+            <p>{{ 'repository.directory.no-results' | translate }}</p>
+            <button type="button" class="btn btn-outline-primary" (click)="clear()">{{ 'repository.directory.clear' | translate }}</button>
+          } @else {
+            <p>{{ 'repository.directory.empty' | translate }}</p>
+          }
+        </div>
+      }
+
+      <p class="directory__people">
+        {{ 'repository.directory.people' | translate }}
+        <a routerLink="/search" [queryParams]="peopleParams">{{ 'repository.directory.people.link' | translate }}</a>
+      </p>
+    }
+  }
+</div>

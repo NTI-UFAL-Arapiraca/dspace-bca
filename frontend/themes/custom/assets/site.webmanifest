@@ -1,8 +1,8 @@
 {
   "id": "/dspace/",
-  "name": "Repositório Institucional da UFAL — Campus Arapiraca",
-  "short_name": "RI UFAL Arapiraca",
-  "description": "Repositório Institucional da Universidade Federal de Alagoas — Campus Arapiraca.",
+  "name": "Repositório Digital da UFAL — Campus Arapiraca",
+  "short_name": "RD UFAL Arapiraca",
+  "description": "Repositório Digital da Universidade Federal de Alagoas — Campus Arapiraca.",
   "lang": "pt-BR",
   "start_url": "/dspace/",
   "scope": "/dspace/",

@@ -32,6 +32,13 @@ de contexto para reaplicar e revisar essas diferenças ao atualizar as imagens.
 | [0024](0024-mounts-producao-e-prefixo-rest.md) | Permitir escrita nos binds SAF e GeoLite2 e encaminhar o prefixo público da API. |
 | [0025](0025-faceta-de-ano-de-publicacao.md) | Oferecer contagem por ano de publicação em uma configuração Discovery de agregados. |
 | [0026](0026-sistema-visual-folha-de-rosto.md) | Adotar o sistema visual Folha de Rosto, com busca de trabalhos sem Person e faceta CNPq. |
+| [0027](0027-busca-e-cartao-no-celular.md) | Compactar o cartão de trabalho e abrir filtros e ordenação em painéis inferiores no celular. |
+| [0028](0028-estatisticas-de-uso.md) | Mostrar as estatísticas de uso com número principal, meses, origem e tabelas, por relatório e sem dados derivados. |
+| [0029](0029-observacoes-publicas-do-legado.md) | Migrar as observações públicas para um campo editável pela biblioteca. |
+| [0030](0030-citacoes-de-trabalhos.md) | Exibir e gerar citações, com indicação de dados ausentes no registro. |
+| [0031](0031-programas-de-pos-graduacao.md) | Cadastrar o programa de pós-graduação e oferecer a consulta pela Plataforma Sucupira. |
+| [0032](0032-cursos-e-colecoes-sem-arvore.md) | Listar cursos e coleções por unidade e nível, sem árvore expansível e sem depender de nomes. |
+| [0033](0033-documentos-administrativos-restritos.md) | Guardar termos, atas e fichas do legado em um bundle lido só por administradores. |
 
 Uma nova alteração por override deve incluir sua RFC neste índice no mesmo
 commit. Cada RFC deve identificar arquivos, consequência operacional e testes.

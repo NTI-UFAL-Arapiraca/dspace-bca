@@ -1,7 +1,4 @@
-import {
-  AsyncPipe,
-  DecimalPipe,
-} from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -15,6 +12,7 @@ import {
 } from 'rxjs';
 
 import { WORKS_SEARCH_CONFIGURATION } from '../../item-page/simple/work/work-context';
+import { LocalNumberPipe } from '../../shared/local-number.pipe';
 import {
   AGGREGATES_CONFIGURATION,
   HomeOverviewService,
@@ -38,7 +36,7 @@ import { yearSeries } from './year-series';
           <ul class="home-stats__grid">
             <li>
               <a class="home-stats__item" [routerLink]="['/search']" [queryParams]="worksParams">
-                <span class="home-stats__value">{{ stats.works | number }}</span>
+                <span class="home-stats__value">{{ stats.works | localNumber }}</span>
                 <span class="home-stats__name">{{ 'repository.home.stats.works' | translate }}</span>
               </a>
             </li>
@@ -53,7 +51,7 @@ import { yearSeries } from './year-series';
             @if (stats.people) {
               <li>
                 <a class="home-stats__item" [routerLink]="['/search']" [queryParams]="peopleParams">
-                  <span class="home-stats__value">{{ stats.people | number }}</span>
+                  <span class="home-stats__value">{{ stats.people | localNumber }}</span>
                   <span class="home-stats__name">{{ 'repository.home.stats.people' | translate }}</span>
                 </a>
               </li>
@@ -83,7 +81,7 @@ import { yearSeries } from './year-series';
   `,
   imports: [
     AsyncPipe,
-    DecimalPipe,
+    LocalNumberPipe,
     RouterLink,
     TranslateModule,
   ],

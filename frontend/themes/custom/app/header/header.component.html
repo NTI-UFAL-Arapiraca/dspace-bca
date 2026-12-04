@@ -8,7 +8,9 @@
           <span class="institution-brand__campus">{{ 'repository.header.unit' | translate }}</span>
         </span>
       </a>
-      <div class="institution-header__actions navbar navbar-light navbar-expand-md flex-shrink-0 px-0">
+      @let menuOpen = (menuService.isMenuCollapsed(menuID) | async) === false;
+      <div class="institution-header__actions navbar navbar-light navbar-expand-md flex-shrink-0 px-0"
+        [class.is-menu-open]="menuOpen">
         @if (isMobile$ | async) {
           <ds-mobile-search></ds-mobile-search>
         } @else {
@@ -30,9 +32,8 @@
           <div class="ps-2">
             <button class="navbar-toggler px-0" type="button" (click)="toggleNavbar()"
               aria-controls="collapsingNav"
-              [attr.aria-expanded]="(menuService.isMenuCollapsed(menuID) | async) === false" [attr.aria-label]="'repository.menu' | translate">
-              <span class="fas fa-bars fa-fw toggler-icon" aria-hidden="true"></span>
-              <span class="ms-1 small">{{ 'repository.menu' | translate }}</span>
+              [attr.aria-expanded]="menuOpen" [attr.aria-label]="'repository.menu' | translate">
+              <span class="fas fa-fw toggler-icon" [class.fa-bars]="!menuOpen" [class.fa-xmark]="menuOpen" aria-hidden="true"></span>
             </button>
           </div>
         }

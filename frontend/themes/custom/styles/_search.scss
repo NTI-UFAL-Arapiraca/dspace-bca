@@ -101,3 +101,164 @@ ds-search-settings .setting-option, ds-sidebar-dropdown .setting-option {
   border-top: 1px solid var(--ufal-line) !important;
   border-radius: 0 !important;
 }
+
+// Phones (RFC 0027) -----------------------------------------------------------
+// Filters and sort open as bottom sheets: native modal <dialog> elements
+// rendered by the theme SearchComponent.
+
+dialog.search-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 88vh;
+  max-height: 88dvh;
+  margin: 0;
+  padding: 0;
+  color: var(--bs-body-color);
+  background: var(--bs-body-bg);
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.2);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background: rgba(15, 34, 54, 0.5);
+  }
+
+  // Grab handle: a visual cue only; the sheet closes with the X, Esc or backdrop.
+  &::before {
+    content: '';
+    flex: none;
+    width: 2.5rem;
+    height: 4px;
+    margin: 0.5rem auto 0;
+    background: var(--ufal-line);
+    border-radius: 999px;
+  }
+}
+
+.search-sheet__header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.5rem 0.25rem 1.25rem;
+  border-bottom: 1px solid var(--ufal-line);
+
+  .btn-close {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background-size: 0.875rem;
+  }
+}
+
+.search-sheet__title {
+  margin: 0;
+  font-family: var(--ufal-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.search-sheet__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0.25rem 1.25rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  ds-search-filters h3 {
+    display: none; // The sheet title already says "Filtros".
+  }
+
+  ds-search-filters .btn-primary {
+    min-height: 44px;
+    margin-top: 1rem;
+    color: var(--bs-link-color);
+    background: transparent;
+    border-color: var(--ufal-action-border, var(--bs-link-color));
+  }
+
+  ds-search-filter .facet-filter {
+    margin-bottom: 0 !important;
+    padding: 0.75rem 0 !important;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--ufal-line);
+    border-radius: 0;
+  }
+
+  ds-search-facet-option a, ds-search-facet-selected-option a {
+    min-height: 44px;
+  }
+}
+
+.search-sheet__footer {
+  flex: none;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--ufal-line);
+
+  .btn {
+    min-height: 48px;
+    font-weight: 600;
+  }
+}
+
+.search-sheet__options {
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+}
+
+.search-sheet__option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 0.25rem;
+  color: var(--bs-body-color);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--ufal-line);
+  text-align: start;
+
+  &[aria-pressed='true'] {
+    color: var(--bs-link-color);
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ufal-focus);
+    outline-offset: -3px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  ds-search-labels .labels {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  ds-search-labels ds-search-label a.badge, ds-search-labels ds-search-label-range a.badge {
+    min-height: 34px;
+    margin: 0.3125rem 0 !important;
+    padding: 0 0.5rem 0 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  // Framed cards with a 12 px gap replace the hairlines between results.
+  ds-search-results ds-object-list ul[data-test='objects'] > li,
+  ds-object-list ul[data-test='objects'] > li {
+    padding: 0 0 0.75rem;
+    border-top: 0;
+  }
+}

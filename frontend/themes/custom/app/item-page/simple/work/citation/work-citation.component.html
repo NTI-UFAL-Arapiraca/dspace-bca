@@ -1,0 +1,121 @@
+<section aria-labelledby="work-citation-heading">
+  <h2 id="work-citation-heading" class="h5">{{ 'repository.citation.heading' | translate }}</h2>
+
+  @for (citation of saved(); track $index; let index = $index) {
+    <div class="saved-citation mb-3">
+      <p class="mb-2">{{ citation }}</p>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <button class="btn btn-outline-secondary btn-sm" type="button" (click)="copySaved(citation, index)">
+          {{ 'repository.citation.copy' | translate }}
+        </button>
+        <span class="small" role="status">
+          @if (savedCopy()?.index === index) {
+            {{ (savedCopy()?.success ? 'repository.citation.copied' : 'repository.citation.copy-failed') | translate }}
+          }
+        </span>
+      </div>
+    </div>
+  }
+
+  <button class="btn btn-outline-primary" type="button" aria-haspopup="dialog" (click)="open(citationDialog)">
+    {{ 'repository.citation.generate' | translate }}
+  </button>
+</section>
+
+<ng-template #citationDialog let-modal>
+  <div class="modal-header">
+    <h2 id="work-citation-title" class="modal-title h5">{{ 'repository.citation.generate' | translate }}</h2>
+    <button class="btn-close" type="button" [attr.aria-label]="'repository.close' | translate"
+      (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body">
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-md-4">
+        <label class="form-label" for="work-citation-output">{{ 'repository.citation.output' | translate }}</label>
+        <select id="work-citation-output" class="form-select" ngbAutofocus #outputSelect
+          [value]="output()" (change)="selectOutput(outputSelect.value)">
+          @for (option of outputs; track option) {
+            <option [value]="option" [selected]="option === output()">{{ ('repository.citation.output.' + option) | translate }}</option>
+          }
+        </select>
+      </div>
+      @if (!extension()) {
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="work-citation-style">{{ 'repository.citation.style' | translate }}</label>
+          <select id="work-citation-style" class="form-select" #styleSelect
+            [value]="style()" (change)="selectStyle(styleSelect.value)">
+            @for (group of styleGroups; track group.label) {
+              <optgroup [label]="('repository.citation.group.' + group.label) | translate">
+                @for (option of group.styles; track option.id) {
+                  <option [value]="option.id" [selected]="option.id === style()">{{ option.name }}</option>
+                }
+              </optgroup>
+            }
+          </select>
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="work-citation-language">{{ 'repository.citation.language' | translate }}</label>
+          <select id="work-citation-language" class="form-select" #languageSelect
+            [value]="outputLanguage()" [disabled]="languageFixed()" (change)="selectLanguage(languageSelect.value)">
+            @for (option of languages; track option.id) {
+              <option [value]="option.id" [selected]="option.id === outputLanguage()">{{ option.name }}</option>
+            }
+          </select>
+        </div>
+      }
+    </div>
+
+    <div role="status" class="small">
+      @if (missing().length) {
+        <p class="fw-semibold mb-1">{{ 'repository.citation.missing' | translate }}</p>
+        <ul>
+          @for (field of missing(); track field) {
+            <li>{{ ('repository.citation.field.' + field) | translate }}</li>
+          }
+        </ul>
+      }
+      @switch (state()) {
+        @case ('loading') {
+          <p>{{ 'repository.citation.loading' | translate }}</p>
+        }
+        @case ('failed') {
+          <p>{{ 'repository.citation.failed' | translate }}</p>
+          <button class="btn btn-outline-secondary btn-sm" type="button" (click)="generate()">
+            {{ 'repository.citation.retry' | translate }}
+          </button>
+        }
+        @default {
+          @if (!result()) {
+            <p>{{ 'repository.citation.unavailable' | translate }}</p>
+          }
+        }
+      }
+    </div>
+
+    @if (result()) {
+      <h3 class="h6">{{ 'repository.citation.result' | translate }}</h3>
+      @if (extension()) {
+        <pre class="citation-result">{{ result() }}</pre>
+      } @else {
+        <p class="citation-result">{{ result() }}</p>
+      }
+    }
+  </div>
+  @if (result()) {
+    <div class="modal-footer justify-content-start">
+      <button class="btn btn-primary" type="button" (click)="copyResult()">
+        {{ 'repository.citation.copy' | translate }}
+      </button>
+      @if (extension(); as fileExtension) {
+        <button class="btn btn-outline-secondary" type="button" (click)="downloadResult()">
+          {{ 'repository.citation.download' | translate: { extension: fileExtension } }}
+        </button>
+      }
+      <span class="small" role="status">
+        @if (resultCopy() !== undefined) {
+          {{ (resultCopy() ? 'repository.citation.copied' : 'repository.citation.copy-failed') | translate }}
+        }
+      </span>
+    </div>
+  }
+</ng-template>

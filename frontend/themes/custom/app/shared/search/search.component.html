@@ -1,0 +1,259 @@
+@if (searchEnabled && (isXsOrSm$ | async)) {
+  <div class="container">
+    <div class="row">
+      <div class="col-12">
+        <ng-template *ngTemplateOutlet="searchForm"></ng-template>
+      </div>
+    </div>
+  </div>
+}
+
+@if (!showSidebar && (initialized$ | async)) {
+  <div>
+    <ng-template *ngTemplateOutlet="searchContent"></ng-template>
+  </div>
+}
+
+@if (showSidebar && (initialized$ | async)) {
+  <ds-page-with-sidebar [id]="'search-page'" [sideBarWidth]="sideBarWidth"
+    [sidebarContent]="sidebarContent">
+    <ng-template *ngTemplateOutlet="searchContent"></ng-template>
+  </ds-page-with-sidebar>
+}
+
+<ng-template #searchContent>
+  <div class="row">
+    @if ((isXsOrSm$ | async) !== true) {
+      <div class="col-12">
+        @if (searchEnabled) {
+          <ng-template *ngTemplateOutlet="searchForm"></ng-template>
+        }
+        <ng-content select="[additionalSearchOptions]"></ng-content>
+      </div>
+    }
+    <div id="search-content" class="col-12" [class.is-empty]="(resultsRD$ | async)?.payload?.totalElements === 0">
+      @if (isXsOrSm$ | async) {
+        <ng-template *ngTemplateOutlet="phoneBar"></ng-template>
+      }
+      <ng-content select="[searchContentTop]"></ng-content>
+      @if (inPlaceSearch) {
+        <ds-search-results
+          [searchResults]="resultsRD$ | async"
+          [searchConfig]="searchOptions$ | async"
+          [configuration]="(currentConfiguration$ | async)"
+          [disableHeader]="!searchEnabled"
+          [linkType]="linkType"
+          [context]="(currentContext$ | async)"
+          [selectable]="selectable"
+          [selectionConfig]="selectionConfig"
+          [showCsvExport]="showCsvExport"
+          [showThumbnails]="showThumbnails"
+          (contentChange)="onContentChange($event)"
+          (deselectObject)="deselectObject.emit($event)"
+          (selectObject)="selectObject.emit($event)"></ds-search-results>
+        @if (isXsOrSm$ | async) {
+          <ng-template *ngTemplateOutlet="phoneFooter"></ng-template>
+        }
+      }
+    </div>
+  </div>
+</ng-template>
+
+<!-- Desktop and tablets keep the official sidebar. Phones open the same
+     filters in a bottom sheet instead of the pushed-in panel. -->
+<ng-template #sidebarContent>
+  @if ((isXsOrSm$ | async) !== true) {
+    <ds-search-sidebar id="search-sidebar"
+      [configurationList]="configurationList"
+      [configuration]="(currentConfiguration$ | async)"
+      [currentScope]="(currentScope$ | async)"
+      [filters]="filtersRD$.asObservable()"
+      [refreshFilters]="refreshFilters"
+      [resultCount]="(resultsRD$ | async)?.payload?.totalElements"
+      [searchOptions]="(searchOptions$ | async)"
+      [sortOptionsList]="(sortOptionsList$ | async)"
+      [currentSortOption]="(currentSortOptions$ | async)"
+      [inPlaceSearch]="inPlaceSearch"
+      [viewModeList]="viewModeList"
+      [showViewModes]="showViewModes"
+      (changeConfiguration)="changeContext($event.context)"
+      (changeViewMode)="changeViewMode()"></ds-search-sidebar>
+  }
+</ng-template>
+
+<ng-template #searchForm>
+  <ds-search-form id="search-form"
+    [query]="(searchOptions$ | async)?.query"
+    [scope]="(searchOptions$ | async)?.scope"
+    [hideScopeInUrl]="hideScopeInUrl"
+    [currentUrl]="searchLink"
+    [showScopeSelector]="showScopeSelector"
+    [inPlaceSearch]="inPlaceSearch"
+    [searchPlaceholder]="searchFormPlaceholder | translate">
+  </ds-search-form>
+  @if ((isXsOrSm$ | async) !== true) {
+    <div class="row mb-3 mb-md-1">
+      <div class="labels col-12">
+        <ds-search-labels [inPlaceSearch]="inPlaceSearch">
+        </ds-search-labels>
+      </div>
+    </div>
+  }
+</ng-template>
+
+<!-- Phones (RFC 0027): result count with Filtros and Ordenar on one row, then
+     the applied filters in one scrolling line with "Limpar". -->
+<ng-template #phoneBar>
+  @let results = resultsRD$ | async;
+  @let total = results?.payload?.totalElements;
+  @let activeFilters = activeFilterCount$ | async;
+  @let sortOptions = sortOptionsList$ | async;
+  @let current = currentSortOptions$ | async;
+  @let hasFilters = showSidebar;
+  @let hasSort = hasSortSheet(sortOptions);
+  <div class="search-phone-bar">
+    <p class="search-phone-bar__count" role="status">
+      @if (results?.isLoading || total === undefined || total === null) {
+        {{ 'repository.search.phone.loading' | translate }}
+      } @else {
+        <strong>{{ (total === 1 ? 'repository.search.phone.count-one' : 'repository.search.phone.count') | translate: { count: total } }}</strong>
+      }
+    </p>
+    @if (hasFilters) {
+      <button type="button" class="search-phone-bar__button" aria-haspopup="dialog"
+        (click)="openSheet(filtersSheet)">
+        <i class="fas fa-sliders" aria-hidden="true"></i>
+        {{ 'repository.search.phone.filters' | translate }}
+        @if (activeFilters) {
+          <span class="search-phone-bar__count-badge" aria-hidden="true">{{ activeFilters }}</span>
+          <span class="visually-hidden">, {{ 'repository.search.phone.active-filters' | translate: { count: activeFilters } }}</span>
+        }
+      </button>
+    }
+    @if (hasSort) {
+      <button type="button" class="search-phone-bar__button" aria-haspopup="dialog"
+        (click)="openSheet(sortSheet)">
+        <i class="fas fa-arrow-down-wide-short" aria-hidden="true"></i>
+        <span class="visually-hidden">{{ 'repository.search.phone.sort' | translate }}:</span>
+        <span class="search-phone-bar__sort">{{ currentSortLabel(current, sortOptions) | translate }}</span>
+      </button>
+    }
+  </div>
+  @if (activeFilters) {
+    <div class="search-phone-labels">
+      <ds-search-labels [inPlaceSearch]="inPlaceSearch"></ds-search-labels>
+      <a class="search-phone-labels__clear" [routerLink]="[searchLink]" [queryParams]="clearParams$ | async"
+        queryParamsHandling="merge">{{ 'repository.search.phone.clear' | translate }}</a>
+    </div>
+  }
+  <!-- Bottom sheets are native modal dialogs: focus stays inside, Esc and the
+       backdrop close them. They stay rendered while closed, because the
+       official filters register the applied values the chips show. -->
+  <dialog #filtersSheet class="search-sheet" aria-labelledby="search-sheet-filters-title"
+    (click)="closeOnBackdrop($event, filtersSheet)">
+    <div class="search-sheet__header">
+      <h2 class="search-sheet__title" id="search-sheet-filters-title">{{ 'repository.search.phone.filters' | translate }}</h2>
+      <button type="button" class="btn-close" [attr.aria-label]="'repository.search.phone.close' | translate"
+        (click)="filtersSheet.close()"></button>
+    </div>
+    <div class="search-sheet__body">
+      @if (configurationList) {
+        <ds-search-switch-configuration
+          [configurationList]="configurationList"
+          [defaultConfiguration]="(currentConfiguration$ | async)"
+          [inPlaceSearch]="inPlaceSearch"
+          (changeConfiguration)="changeContext($event.context)"></ds-search-switch-configuration>
+      }
+      <ds-search-filters
+        [currentScope]="(currentScope$ | async)"
+        [currentConfiguration]="(currentConfiguration$ | async)"
+        [filters]="filters$"
+        [refreshFilters]="refreshFilters"
+        [inPlaceSearch]="inPlaceSearch"></ds-search-filters>
+    </div>
+    <div class="search-sheet__footer">
+      <button type="button" class="btn btn-primary w-100" (click)="filtersSheet.close()">
+        @let shown = (resultsRD$ | async)?.payload?.totalElements ?? 0;
+        {{ (shown === 1 ? 'repository.search.phone.show-results-one' : 'repository.search.phone.show-results') | translate: { count: shown } }}
+      </button>
+    </div>
+  </dialog>
+
+  <dialog #sortSheet class="search-sheet" aria-labelledby="search-sheet-sort-title"
+    (click)="closeOnBackdrop($event, sortSheet)">
+    <div class="search-sheet__header">
+      <h2 class="search-sheet__title" id="search-sheet-sort-title">{{ 'repository.search.phone.sort-title' | translate }}</h2>
+      <button type="button" class="btn-close" [attr.aria-label]="'repository.search.phone.close' | translate"
+        (click)="sortSheet.close()"></button>
+    </div>
+    <div class="search-sheet__body">
+      <ul class="search-sheet__options">
+        @for (option of (sortOptionsList$ | async); track option.field + option.direction) {
+          <li>
+            <button type="button" class="search-sheet__option" [attr.aria-pressed]="isCurrentSort(option, current)"
+              (click)="changeSort(option); sortSheet.close()">
+              <span>{{ sortLabel(option) | translate }}</span>
+              @if (isCurrentSort(option, current)) {
+                <i class="fas fa-check" aria-hidden="true"></i>
+              }
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  </dialog>
+</ng-template>
+
+
+<!-- Phones: "Anterior · Página X de Y · Próxima" and the empty state. -->
+<ng-template #phoneFooter>
+  @let results = resultsRD$ | async;
+  @let page = results?.payload;
+  @if (results?.hasSucceeded && !results?.isLoading) {
+    @if (page?.totalElements === 0) {
+      <section class="search-empty" aria-labelledby="search-empty-title">
+        <i class="fas fa-magnifying-glass search-empty__icon" aria-hidden="true"></i>
+        <h2 id="search-empty-title">{{ 'repository.search.empty.title' | translate }}</h2>
+        @if ((searchOptions$ | async)?.query; as query) {
+          <p>{{ 'repository.search.empty.query' | translate: { query: query } }}</p>
+        }
+        <ul>
+          @if (activeFilterCount$ | async) {
+            <li>{{ 'repository.search.empty.tip-filters' | translate }}</li>
+          }
+          <li>{{ 'repository.search.empty.tip-words' | translate }}</li>
+          <li>{{ 'repository.search.empty.tip-spelling' | translate }}</li>
+        </ul>
+        <div class="search-empty__actions">
+          @if (activeFilterCount$ | async) {
+            <a class="btn btn-primary" [routerLink]="[searchLink]" [queryParams]="clearParams$ | async"
+              queryParamsHandling="merge">{{ 'repository.search.empty.clear' | translate }}</a>
+          }
+          <a class="btn btn-outline-primary" routerLink="/community-list">{{ 'repository.search.empty.courses' | translate }}</a>
+        </div>
+      </section>
+    } @else if (page?.totalPages > 1) {
+      <nav class="search-phone-pages" [attr.aria-label]="'repository.search.phone.pages' | translate">
+        @if (page.currentPage > 1) {
+          <button type="button" class="search-phone-pages__button" (click)="goToPage(page.currentPage - 1)">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i> {{ 'repository.search.phone.previous' | translate }}
+          </button>
+        } @else {
+          <span class="search-phone-pages__button is-disabled" aria-disabled="true">
+            <i class="fas fa-chevron-left" aria-hidden="true"></i> {{ 'repository.search.phone.previous' | translate }}
+          </span>
+        }
+        <span class="search-phone-pages__current">{{ 'repository.search.phone.page' | translate: { page: page.currentPage, total: page.totalPages } }}</span>
+        @if (page.currentPage < page.totalPages) {
+          <button type="button" class="search-phone-pages__button" (click)="goToPage(page.currentPage + 1)">
+            {{ 'repository.search.phone.next' | translate }} <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </button>
+        } @else {
+          <span class="search-phone-pages__button is-disabled" aria-disabled="true">
+            {{ 'repository.search.phone.next' | translate }} <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          </span>
+        }
+      </nav>
+    }
+  }
+</ng-template>

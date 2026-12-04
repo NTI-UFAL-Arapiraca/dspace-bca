@@ -7,7 +7,8 @@ import { yearSearchParams, yearSeries } from '../../frontend/themes/custom/app/h
 import { copyText } from '../../frontend/themes/custom/app/item-page/simple/work/copy-text.ts';
 import { documentLanguageName } from '../../frontend/themes/custom/app/item-page/simple/work/document-language.ts';
 import { isPdfName, permanentLink } from '../../frontend/themes/custom/app/item-page/simple/work/work-access-state.ts';
-import { workContext, workFilterParams } from '../../frontend/themes/custom/app/item-page/simple/work/work-context.ts';
+import { authorSummary, workContext, workFilterParams } from '../../frontend/themes/custom/app/item-page/simple/work/work-context.ts';
+import { activeFilterCount, isCurrentSort } from '../../frontend/themes/custom/app/shared/search/search-mobile.ts';
 
 const key = (overrides = {}) => ({ key: '/', ctrlKey: false, metaKey: false, altKey: false, defaultPrevented: false, target: { tagName: 'BODY' }, ...overrides });
 
@@ -124,4 +125,20 @@ test('copy uses the Clipboard API in secure contexts and a textarea otherwise', 
 
   const refused = fakeDocument({ secure: true, writeText: async () => { throw new Error('denied'); }, execCommand: () => false });
   assert.equal(await copyText('x', refused.doc), false);
+});
+
+test('phone cards show up to two authors, otherwise the first and "e outros N"', () => {
+  assert.deepEqual(authorSummary([]), { shown: [], others: 0 });
+  assert.deepEqual(authorSummary(['Lima, Ana']), { shown: ['Lima, Ana'], others: 0 });
+  assert.deepEqual(authorSummary(['Lima, Ana', ' Costa, Bruno ']), { shown: ['Lima, Ana', 'Costa, Bruno'], others: 0 });
+  assert.deepEqual(authorSummary(['Lima, Ana', 'Costa, Bruno', '', 'Souza, Caio']), { shown: ['Lima, Ana'], others: 2 });
+});
+
+test('phone search counts applied filter values and recognizes the current sort', () => {
+  assert.equal(activeFilterCount(undefined), 0);
+  assert.equal(activeFilterCount([{ values: ['Enfermagem,equals'] }, { values: ['2020,equals', '2021,equals'] }, {}]), 3);
+  const byYear = { field: 'dc.date.issued', direction: 'DESC' };
+  assert.equal(isCurrentSort(byYear, { field: 'dc.date.issued', direction: 'DESC' }), true);
+  assert.equal(isCurrentSort(byYear, { field: 'dc.date.issued', direction: 'ASC' }), false);
+  assert.equal(isCurrentSort(byYear, null), false);
 });

@@ -1,4 +1,4 @@
-# Repositório Institucional UFAL — Campus Arapiraca
+# Repositório Digital UFAL — Campus Arapiraca
 
 Este repositório reúne a implantação Docker e as personalizações do **DSpace 10.1** usado pela Biblioteca da UFAL — Campus Arapiraca. Mantém o backend, a interface Angular, o proxy e a documentação operacional.
 
@@ -6,7 +6,7 @@ A migração do acervo legado é feita no projeto irmão [`dspace-migration`](ht
 
 ## Interface
 
-As capturas mostram a página inicial e a página de um trabalho. Os registros exibidos são fictícios e servem apenas para demonstração e testes locais.
+As capturas mostram a página inicial e a página de um trabalho fictício para demonstração.
 
 ![Página inicial do repositório](docs/imagens/home.png)
 

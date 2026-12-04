@@ -6,6 +6,11 @@ FROM docker.io/dspace/dspace-angular:${DSPACE_ANGULAR_TAG} AS build
 
 WORKDIR /app
 
+# Install the locked citation formatter without changing DSpace dependencies.
+COPY frontend/citations/package*.json frontend/citations/index.* /app/node_modules/dspace-bca-citations/
+COPY frontend/citations/csl/ /app/src/assets/citations/
+RUN npm ci --prefix /app/node_modules/dspace-bca-citations --ignore-scripts --no-audit --no-fund
+
 # Serve the version-pinned Mozilla viewer locally, including worker and locales.
 COPY frontend/patches/install-pdf-viewer.mjs /tmp/install-pdf-viewer.mjs
 COPY frontend/overrides/pdf-range-viewer.mjs /tmp/pdf-range-viewer.mjs
@@ -43,6 +48,10 @@ COPY frontend/overrides/subject-suggestions.service.ts \
 COPY frontend/patches/apply-subject-suggestions.mjs /tmp/apply-subject-suggestions.mjs
 RUN node /tmp/apply-subject-suggestions.mjs \
     /app/src/app/shared/form/builder/ds-dynamic-form-ui/models/tag
+
+# Let the library choose the course level that groups each collection.
+COPY frontend/patches/apply-collection-level.mjs /tmp/apply-collection-level.mjs
+RUN node /tmp/apply-collection-level.mjs /app/src/app/collection-page/collection-form
 
 # Keep Person search navigation local to its results, including smooth scrolling.
 COPY frontend/overrides/person-search-navigation*.ts /app/src/app/

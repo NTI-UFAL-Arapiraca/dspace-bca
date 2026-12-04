@@ -75,21 +75,37 @@ Produção exige nova imagem Angular. Consulte a
 disponibilidade do serviço e verificações. Os resumos estrangeiros continuam
 visíveis; a tradução documentada pelo VLibras é de português para Libras.
 
+## Cursos e coleções
+
+`app/community-list-page/` substitui a árvore oficial de `/community-list`
+([RFC 0032](../../../rfc/0032-cursos-e-colecoes-sem-arvore.md)).
+
+- `community-directory.service.ts` lê todas as comunidades e coleções visíveis.
+- `community-directory.ts` contém as regras de seções, grupos, filtro e totais,
+  sem depender de nomes, e a lista de níveis usada também pelo patch
+  `apply-collection-level.mjs` no formulário de coleção. Um nível novo precisa
+  entrar nessa lista e ter rótulo `repository.directory.level.*` em pt-BR e en.
+
 ## Estatísticas
 
 `app/statistics-page/` substitui a apresentação das quatro páginas oficiais de
-estatísticas (repositório, item, coleção e comunidade). A busca dos relatórios,
-as rotas e a restrição administrativa continuam sob responsabilidade do DSpace.
-O relatório do repositório é exibido como ranking de registros, incluindo
-trabalhos e perfis quando retornados pela API; seus pontos não são somados para
-criar um total global. Um número de visualizações para item,
-coleção ou comunidade aparece somente quando o relatório contém um ponto do
-mesmo tipo e UUID do objeto consultado. O cartão de arquivos soma apenas os
-pontos de bitstream retornados em `TotalDownloads` para o item; como o relatório
-pode limitar a lista, o rótulo deixa claro que não é necessariamente um total de
-todos os arquivos. Aceita `downloads` e o `views` usado pelo backend local, nessa
-ordem. Meses com valor zero são mantidos, e localização aparece somente quando
-houver dados.
+estatísticas (repositório, item, coleção e comunidade), conforme a
+[RFC 0028](../../../rfc/0028-estatisticas-de-uso.md). As rotas, a resolução do
+objeto e a restrição administrativa continuam sob responsabilidade do DSpace.
+
+- `statistics-reports.service.ts` pede um relatório por requisição
+  (`{uuid}_{tipo}`), de modo que uma falha vira erro só do bloco afetado, com
+  nova tentativa sem cache. O repositório usa `search/object`, único ponto que
+  devolve o ranking global, e uma busca Discovery por `search.resourceid` para
+  marcar perfis e mostrar tipo, curso e ano.
+- `statistics-dashboard.helpers.ts` monta os blocos por escopo sem derivar
+  dados: o ranking do repositório não vira total, e as visitas de item, coleção
+  ou comunidade só aparecem quando há ponto do mesmo tipo e UUID. Os downloads
+  somam os pontos de bitstream de `TotalDownloads` (`downloads` ou `views`).
+  Meses com zero são mantidos. Números, meses e países usam `Intl` no idioma
+  da interface.
+- Cada gráfico tem texto equivalente e a seção “Todos os números em tabela”.
+  O ambiente local sem GeoLite2 ou com IPs privados não mostra origem.
 
 As barras incluem números legíveis e os relatórios completos ficam disponíveis
 em tabelas expansíveis. Tipos futuros de relatório recebem a tabela mesmo sem
@@ -155,8 +171,9 @@ resultados nos perfis de pessoas, além da home quando exibe filtros Discovery �
 a partir de 768 px, apenas os filtros têm rolagem vertical independente, com a
 barra de rolagem oculta e sem rolagem horizontal. A altura máxima fica limitada
 à janela, com espaço de 2 rem. A lateral permanece visível durante a rolagem da
-página, que inclui os resultados. Em telas menores, permanece o painel de
-filtros móvel oficial. A regra identifica o componente de faceta `ds-search-filter`
+página, que inclui os resultados. Em telas menores, uma barra fixa no rodapé
+da tela abre os filtros e a ordenação em painéis inferiores
+(`app/shared/search/search.component.*`, RFC 0027). A regra identifica o componente de faceta `ds-search-filter`
 no layout com lateral e fica em `styles/_global-styles.scss`; produção exige uma
 nova imagem Angular.
 
@@ -267,9 +284,10 @@ A seleção usa abas segmentadas sobre uma faixa neutra, com a aba ativa em azul
 e texto branco, sem as bordas vermelhas superior e inferior. O cursor de mão
 indica que as abas são clicáveis; hover e foco de teclado têm estados próprios.
 A aba ativa ou o seletor nativo identifica o PDF selecionado.
-Cancelar/fechar visualização e “Baixar PDF” ficam junto à introdução “Leia o
-trabalho”, no cabeçalho, com botões de mesmo tamanho e formato: vermelho para
-cancelar/fechar e azul para baixar. Os controles quebram linha em telas pequenas.
+O ícone azul de download fica no cabeçalho “Leia o trabalho” e tem o rótulo
+acessível “Baixar PDF”, seguido do nome do arquivo. O botão vermelho de
+cancelar aparece durante o carregamento. Os controles quebram linha em telas
+pequenas.
 O link de download é recriado por arquivo para manter URL e autorização
 correspondentes à seleção.
 O tamanho do arquivo aparece na abertura opcional, antes de carregar o conteúdo.
@@ -283,8 +301,9 @@ autorização e tokens na página principal. Apenas os trechos necessários são
 pedidos em blocos de 64 KiB, sem antecipar o arquivo restante. A estrutura interna
 do PDF também pode exigir muitos trechos, até o arquivo completo; não há garantia
 de um pedido por página. Busca textual, impressão ou download
-podem exigir o PDF inteiro. Fechar ou trocar o arquivo cancela os pedidos
-pendentes e desmonta o leitor, preservando os trechos completos já recebidos.
+podem exigir o PDF inteiro. Cancelar o carregamento ou trocar o arquivo
+interrompe os pedidos pendentes e desmonta o leitor, preservando os trechos
+completos já recebidos.
 Ao voltar para um PDF, o serviço reaproveita esses bytes e pede somente os
 intervalos que faltam, sem somá-los novamente ao contador de transferência.
 Pedidos simultâneos de um mesmo intervalo compartilham a requisição HTTP.
@@ -377,3 +396,10 @@ exibir autores e orientadores. Nomes com UUID de autoridade usam o mesmo
 ao perfil `Person` e cartão do perfil no hover. Quando o trabalho contém apenas
 o nome, o link abre a busca de pessoas com esse nome, preservando a distinção
 entre homônimos. O resumo aparece na página do trabalho.
+
+Abaixo de 768 px, o cartão de resultado fica compacto (RFC 0027): tipo, selo
+de acesso com ícone e texto, título com até três linhas e uma linha com até
+dois autores ou o primeiro seguido de “e outros N”, mais o ano. Orientação,
+coorientação, curso, campus e um trecho do resumo ficam em “Mais detalhes”,
+fechado por padrão. A regra de autoria está em `authorSummary`
+(`app/item-page/simple/work/work-context.ts`).

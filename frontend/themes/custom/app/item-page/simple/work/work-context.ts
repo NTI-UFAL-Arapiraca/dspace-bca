@@ -41,3 +41,22 @@ export function workContext(metadata: MetadataMap | undefined): WorkContext {
     year,
   };
 }
+
+export interface AuthorSummary {
+  /** Names shown in the compact card, in catalog form as stored. */
+  shown: string[];
+  /** How many other authors "e outros N" stands for. */
+  others: number;
+}
+
+/**
+ * Compact authorship of a result card on phones: up to two authors appear in
+ * full; three or more show the first and count the rest. Names keep their
+ * catalog form (Sobrenome, Nome) and order.
+ */
+export function authorSummary(names: string[]): AuthorSummary {
+  const clean = names.map((name) => name?.trim()).filter((name): name is string => !!name);
+  return clean.length <= 2
+    ? { shown: clean, others: 0 }
+    : { shown: clean.slice(0, 1), others: clean.length - 1 };
+}

@@ -1,6 +1,5 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
 
 import { ThemedLoadingComponent } from '../../../../../app/shared/loading/themed-loading.component';
 import { CommunityStatisticsPageComponent as BaseComponent } from '../../../../../app/statistics-page/community-statistics-page/community-statistics-page.component';
@@ -15,7 +14,6 @@ import { StatisticsScope } from '../statistics-page/statistics-dashboard.helpers
     AsyncPipe,
     StatisticsDashboardComponent,
     ThemedLoadingComponent,
-    TranslateModule,
   ],
 })
 export class CommunityStatisticsPageComponent extends BaseComponent {

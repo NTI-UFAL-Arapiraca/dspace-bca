@@ -11,9 +11,9 @@ Overrides mantidos pelo projeto:
   `common_iso_languages`;
 - `pt` e `en` são oferecidos para corresponder aos qualifiers dos abstracts;
 - `dc.language.iso` permanece independente e recebe `pt_BR` na migração.
-- a seção `academicDetails` adiciona curso, campus, grande área CNPq,
+- a seção `academicDetails` adiciona curso, programa de pós-graduação, código CAPES, campus, grande área CNPq,
   orientação, coorientação, banca, data de defesa, número de páginas e
-  observações de acervo; a área CNPq aceita um valor por categoria vinculada;
+  observações públicas do trabalho; a área CNPq aceita um valor por categoria vinculada;
 - `dc.date.issued` é rotulado como ano de publicação; a data de defesa usa
   `local.date.defense`;
 - os formulários tradicional e Publication usam seleção fechada de pessoas;
@@ -25,6 +25,10 @@ Overrides mantidos pelo projeto:
 `local.cfg`. O arquivo registra `MigrationPersonAuthority` e mantém a
 `EPersonAuthority` oficial. `config/modules/rest.cfg` preserva a lista 10.1
 de propriedades expostas e inclui `relationship.enable-virtual-metadata`.
+`administrative-files.cfg` restringe o bundle `ADMINISTRATIVE` a administradores
+([RFC 0033](../rfc/0033-documentos-administrativos-restritos.md)).
+`crosswalks/oai/metadataFormats/xoai.xsl` publica no OAI somente os arquivos do
+bundle `ORIGINAL`.
 
 `config/item-submission.xml` liga a seção acadêmica à submissão e à edição.
 `config/spring/api/academic-discovery.xml` estende o mapa oficial de buscas
@@ -47,6 +51,11 @@ coleção são feitos por `scripts/prepare-academic.sh`, conforme o
 [guia de instalação](../docs/guias/instalacao.md#coleção-pessoas).
 `local.cnpq.area` é registrado por esse mesmo XML antes da importação SAF;
 o valor reúne código e nome da grande área CNPq legada.
+
+`local.collection.level` descreve a coleção, não o item, e agrupa a página
+“Cursos e coleções”. O Compose REST define `webui.strengths.show=true` para
+que a API informe quantos itens há em cada comunidade e coleção
+([RFC 0032](../rfc/0032-cursos-e-colecoes-sem-arvore.md)).
 
 A validação dos overrides e os comandos de atualização ficam no
 [guia de operação](../docs/guias/operacao.md). Mudanças de versão exigem
