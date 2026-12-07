@@ -29,7 +29,7 @@ de contexto para reaplicar e revisar essas diferenças ao atualizar as imagens.
 | [0021](0021-desativar-cadastro-publico.md) | Bloquear o cadastro público de contas por senha e e-mail. |
 | [0022](0022-vlibras-widget.md) | Integrar o VLibras oficial no tema, somente no navegador e sem duplicação entre rotas. |
 | [0023](0023-grande-area-cnpq.md) | Preservar e exibir a grande área CNPq do legado em campo próprio. |
-| [0024](0024-mounts-producao-e-prefixo-rest.md) | Permitir escrita nos binds SAF e GeoLite2 e encaminhar o prefixo público da API. |
+| [0024](0024-mounts-producao-e-prefixo-rest.md) | Permitir escrita nos binds SAF e GeoLite2 e encaminhar o prefixo público do backend. |
 | [0025](0025-faceta-de-ano-de-publicacao.md) | Oferecer contagem por ano de publicação em uma configuração Discovery de agregados. |
 | [0026](0026-sistema-visual-folha-de-rosto.md) | Adotar o sistema visual Folha de Rosto, com busca de trabalhos sem Person e faceta CNPq. |
 | [0027](0027-busca-e-cartao-no-celular.md) | Compactar o cartão de trabalho e abrir filtros e ordenação em painéis inferiores no celular. |

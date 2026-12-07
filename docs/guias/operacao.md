@@ -27,6 +27,25 @@ docker compose --env-file .env -p d10 \
 | Configuração do backend ou arquivo GeoLite2 | `dspace` |
 | Patches ou `frontend/overrides/` (local) | `up -d --build` |
 
+### Trocar o prefixo público do backend
+
+Na implantação de `/repositorio-server`, atualize o caminho no proxy
+institucional e defina `DSPACE_SERVER_URL` no `.env` de `dspace-bca` com o
+novo prefixo. No `.env` de `dspace-migration`, ajuste `DSPACE_API_URL`
+para terminar em `/repositorio-server/api`. Atualize também os endereços
+dos coletores OAI-PMH e das sondas que usam o backend.
+
+Na mesma janela, recrie os três serviços para carregar o novo prefixo:
+
+```bash
+docker compose --env-file .env -p d10 \
+  -f docker-compose-dist.yml -f docker-compose-rest.yml -f docker-compose-prod.yml \
+  up -d --no-build --force-recreate dspace dspace-angular dspace-proxy
+```
+
+Após a API voltar, confira o login na interface e execute os passos de
+[reindexação](#reindexar) e [verificação](#verificação).
+
 ## Reindexar
 
 Depois de alterações em lote, restauração ou mudança de URLs públicas:
@@ -93,7 +112,7 @@ Troque o domínio ilustrativo pelo real:
 curl --fail https://repo.interno.example.org/repositorio/robots.txt
 curl --fail https://repo.interno.example.org/repositorio/sitemap_index.xml
 curl --fail https://repo.interno.example.org/repositorio/sitemap_index.html
-curl --fail 'https://repo.interno.example.org/repositorio-api/oai/request?verb=Identify'
+curl --fail 'https://repo.interno.example.org/repositorio-server/oai/request?verb=Identify'
 ```
 
 - [ ] Título e metadados no HTML de uma página de item (SSR).
@@ -134,7 +153,7 @@ git diff --check
 ```
 
 Confira que somente o proxy publica a porta 80. Mudanças no Nginx exigem
-`nginx -t` na imagem fixada e testes de `/repositorio/` e `/repositorio-api/`.
+`nginx -t` na imagem fixada e testes de `/repositorio/` e `/repositorio-server/`.
 `config --quiet` não verifica DNS, TLS, SMTP nem permissões nos volumes.
 Responsabilidades de cada componente na
 [referência de implantação](../referencia/implantacao.md).

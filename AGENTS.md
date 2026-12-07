@@ -33,7 +33,7 @@ Produção combina `docker-compose-dist.yml`, `docker-compose-rest.yml` e `docke
 
 ## Fluxos e modelo do domínio
 
-- O proxy geral da instituição termina TLS e encaminha HTTP para a porta 80 do `dspace-proxy`. O proxy do projeto encaminha `/repositorio/` para Angular e `/repositorio-api/` para o contexto `/server/` do backend.
+- O proxy geral da instituição termina TLS e encaminha HTTP para a porta 80 do `dspace-proxy`. O proxy do projeto encaminha `/repositorio/` para Angular e `/repositorio-server/` para o contexto `/server/` do backend.
 - O fluxo entre proxies e DSpace depende de `Host` e `X-Forwarded-*`. Preserve esses cabeçalhos ao alterar Nginx, rotas, URLs ou confiança de proxy.
 - A imagem Angular contém tema, componentes, patches e `robots.txt`; o YAML em `frontend/config/config.prod.yml` é configuração de runtime montada em separado. Mudanças no primeiro grupo exigem nova imagem pelo workflow; mudanças somente no YAML exigem recriar o serviço.
 - Os itens representam trabalhos. Curso e campus usam os campos `local.course.name` e `local.campus.name`. Autor, orientador, coorientador e avaliador referenciam pessoas por UUID de autoridade.
@@ -47,7 +47,7 @@ Produção combina `docker-compose-dist.yml`, `docker-compose-rest.yml` e `docke
 
 - Em produção, somente `dspace-proxy` publica a porta 80. Não publique frontend, backend, PostgreSQL ou Solr diretamente. Certificados e porta 443 pertencem ao proxy geral.
 - `DSPACE_PUBLIC_ORIGIN`, `DSPACE_UI_URL`, `DSPACE_SERVER_URL` e `DSPACE_REST_HOST` descrevem o endereço público visto pelo navegador, não o hostname interno do servidor DSpace. Use valores ilustrativos na documentação e confira `.env.production.example` e `docs/referencia/implantacao.md`.
-- As URLs públicas não devem terminar em `/`. `DSPACE_PUBLIC_ORIGIN` não inclui caminho; a UI usa `/repositorio` e a API `/repositorio-api`.
+- Use as URLs públicas sem barra final. `DSPACE_PUBLIC_ORIGIN` contém somente a origem. A UI usa `/repositorio` e o backend usa `/repositorio-server`.
 - A rede Docker de produção usa `172.23.0.0/24` e o backend confia no prefixo `172.23.0`. Desenvolvimento usa `172.27.0.0/24` e `172.27.0`. Se mudar uma faixa, ajuste a confiança correspondente e verifique conflitos com host, Docker e VPN. Rede existente precisa ser recriada para mudar de faixa; preserve volumes.
 - PostgreSQL, assetstore, Solr e sitemaps têm persistência própria. Banco e assetstore devem ser tratados como conjunto consistente em backup/restauração. Nunca recomende `docker compose down -v` em produção.
 - Não inclua credenciais reais, arquivos `.env`, certificados, dumps, conteúdo do SAF ou base GeoLite2 no Git. Os exemplos devem usar valores genéricos. Mantenha imagens fixadas em versões explícitas; se uma imagem usa digest, atualize tag e digest em conjunto.
@@ -87,7 +87,7 @@ Escolha verificações proporcionais aos arquivos alterados e não trate valida�
   ```
 
   Confira também que somente o proxy publica porta em produção. Não use Compose local para validar produção.
-- Para mudanças em Nginx, valide `nginx -t` usando a imagem fixada em `docker-compose-prod.yml` e teste `/repositorio/` e `/repositorio-api/`, incluindo preservação dos cabeçalhos de proxy.
+- Para mudanças em Nginx, valide `nginx -t` usando a imagem fixada em `docker-compose-prod.yml` e teste `/repositorio/` e `/repositorio-server/`, incluindo preservação dos cabeçalhos de proxy.
 - Para mudanças no script de preparação, backend de configuração, patches ou helpers Angular, execute as verificações específicas existentes em `tests/` e/ou as verificações de build adequadas ao ambiente. Não alegue que um teste foi executado se não foi.
 - `docker compose config` verifica interpolação e sintaxe dos modelos; não verifica DNS, TLS, SMTP, permissões nos volumes, estado de banco, SSR ou funcionamento real das rotas.
 - Se uma validação depender de credenciais, dados locais ou serviços indisponíveis, indique claramente o que ficou sem validação e por quê.

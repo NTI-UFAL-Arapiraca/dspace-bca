@@ -6,7 +6,7 @@
 | --- | --- |
 | Instalar local ou em produção, registrar metadados, criar o administrador e preparar a coleção Pessoas | [Instalação](guias/instalacao.md) |
 | Atualizar, reindexar, verificar, fazer backup, validar e diagnosticar | [Operação](guias/operacao.md) |
-| Extrair e importar o legado | [Guias da migração](../../dspace-migration/docs/README.md) |
+| Gerar o SAF, importar e revisar um lote local ou de produção | [Roteiro da migração](../../dspace-migration/docs/guias/migracao.md) |
 
 ## Referência de funcionamento
 
