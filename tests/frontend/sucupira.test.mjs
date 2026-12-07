@@ -24,12 +24,12 @@ test('academic references use the curated program name without adding the CAPES 
   const work = citationMetadata('sample', {
     'dc.title': [{ value: 'Um trabalho' }],
     'dc.type': [{ value: 'Dissertação' }],
-    'local.program.name': [{ value: 'Agricultura e Ambiente' }],
+    'local.program.name': [{ value: 'Nome no item' }],
     'local.program.capes': [{ value: '26001012033P9' }],
     'thesis.degree.discipline': [{ value: 'Nome anterior' }],
-  }, '');
+  }, '', 'Agricultura e Ambiente');
 
   const reference = abntReference(work, new Date(2026, 11, 4));
   assert.match(reference, /Dissertação \(Agricultura e Ambiente\)/);
-  assert.doesNotMatch(reference, /26001012033P9|Nome anterior/);
+  assert.doesNotMatch(reference, /26001012033P9|Nome anterior|Nome no item/);
 });

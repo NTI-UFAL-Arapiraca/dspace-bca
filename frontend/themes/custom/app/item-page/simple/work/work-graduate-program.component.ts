@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { Item } from '@dspace/core/shared/item.model';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { sucupiraCode, sucupiraUrl } from './sucupira';
@@ -25,9 +24,9 @@ import { sucupiraCode, sucupiraUrl } from './sucupira';
   `,
 })
 export class WorkGraduateProgramComponent {
-  readonly item = input.required<Item>();
-  readonly name = computed(() => this.item().firstMetadataValue('local.program.name')?.trim());
-  readonly code = computed(() => sucupiraCode(this.item().firstMetadataValue('local.program.capes')));
+  readonly name = input<string>();
+  readonly collectionCode = input<string>();
+  readonly code = computed(() => sucupiraCode(this.collectionCode()));
   readonly link = computed(() => {
     const code = this.code();
     return code && sucupiraUrl(code);

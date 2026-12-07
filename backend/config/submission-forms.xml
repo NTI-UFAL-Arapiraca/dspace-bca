@@ -478,30 +478,6 @@
             <row>
                 <field>
                     <dc-schema>local</dc-schema>
-                    <dc-element>program</dc-element>
-                    <dc-qualifier>name</dc-qualifier>
-                    <repeatable>false</repeatable>
-                    <label>Programa de pós-graduação</label>
-                    <input-type>onebox</input-type>
-                    <hint>Informe o nome oficial do programa associado ao trabalho, quando identificado.</hint>
-                    <required></required>
-                </field>
-            </row>
-            <row>
-                <field>
-                    <dc-schema>local</dc-schema>
-                    <dc-element>program</dc-element>
-                    <dc-qualifier>capes</dc-qualifier>
-                    <repeatable>false</repeatable>
-                    <label>Código CAPES do programa</label>
-                    <input-type>onebox</input-type>
-                    <hint>Consulte a Plataforma Sucupira e informe o código do programa, por exemplo 26001012033P9.</hint>
-                    <required></required>
-                </field>
-            </row>
-            <row>
-                <field>
-                    <dc-schema>local</dc-schema>
                     <dc-element>campus</dc-element>
                     <dc-qualifier>name</dc-qualifier>
                     <repeatable>false</repeatable>

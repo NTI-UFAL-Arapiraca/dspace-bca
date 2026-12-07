@@ -11,7 +11,7 @@ Overrides mantidos pelo projeto:
   `common_iso_languages`;
 - `pt` e `en` são oferecidos para corresponder aos qualifiers dos abstracts;
 - `dc.language.iso` permanece independente e recebe `pt_BR` na migração.
-- a seção `academicDetails` adiciona curso, programa de pós-graduação, código CAPES, campus, grande área CNPq,
+- a seção `academicDetails` adiciona curso, campus, grande área CNPq,
   orientação, coorientação, banca, data de defesa, número de páginas e
   observações públicas do trabalho; a área CNPq aceita um valor por categoria vinculada;
 - `dc.date.issued` é rotulado como ano de publicação; a data de defesa usa

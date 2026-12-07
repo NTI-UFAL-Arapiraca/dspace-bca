@@ -1,13 +1,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-// Adds the course level to the collection form (RFC 0032). Values and field
-// name come from the theme directory that groups collections by level.
+// Adds academic fields to the collection form (RFCs 0031 and 0032).
 const [formDirectory] = process.argv.slice(2);
 if (!formDirectory) throw new Error('Usage: node apply-collection-level.mjs <collection-form directory>');
 
 const target = path.join(formDirectory, 'collection-form.component.ts');
 const replacements = [
+  ['  DynamicFormService,\n', '  DynamicFormService,\n  DynamicInputModel,\n'],
   ["import { ComColFormComponent } from '../../shared/comcol/comcol-forms/comcol-form/comcol-form.component';",
     `import {
   COLLECTION_LEVEL_FIELD,
@@ -27,9 +27,19 @@ import { ComColFormComponent } from '../../shared/comcol/comcol-forms/comcol-for
         })),
       });
 
+      const academicFields = [
+        this.levelSelection,
+        new DynamicInputModel({ id: 'programName', name: 'local.program.name' }),
+        new DynamicInputModel({
+          id: 'programCapes',
+          name: 'local.program.capes',
+          validators: { pattern: '^\\\\s*[0-9]{11}[Pp][0-9]\\\\s*$' },
+          errorMessages: { pattern: 'collection.form.errors.programCapes.pattern' },
+        }),
+      ];
       this.formModel = entityTypes.length === 0 ?`],
-  ['[...collectionFormModels, this.submissionDefinitionSelection,', '[...collectionFormModels, this.levelSelection, this.submissionDefinitionSelection,'],
-  ['[...collectionFormModels, this.entityTypeSelection,', '[...collectionFormModels, this.levelSelection, this.entityTypeSelection,'],
+  ['[...collectionFormModels, this.submissionDefinitionSelection,', '[...collectionFormModels, ...academicFields, this.submissionDefinitionSelection,'],
+  ['[...collectionFormModels, this.entityTypeSelection,', '[...collectionFormModels, ...academicFields, this.entityTypeSelection,'],
 ];
 
 let source = readFileSync(target, 'utf8');

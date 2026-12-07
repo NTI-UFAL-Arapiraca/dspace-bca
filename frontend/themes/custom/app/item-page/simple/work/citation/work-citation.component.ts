@@ -6,7 +6,9 @@ import {
   DestroyRef,
   inject,
   input,
+  OnChanges,
   signal,
+  SimpleChanges,
   TemplateRef,
 } from '@angular/core';
 import { Item } from '@dspace/core/shared/item.model';
@@ -40,8 +42,9 @@ type GenerationState = 'ready' | 'loading' | 'failed';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslateModule],
 })
-export class WorkCitationComponent {
+export class WorkCitationComponent implements OnChanges {
   readonly item = input.required<Item>();
+  readonly program = input<string>();
   readonly styleGroups = citationStyleGroups;
   readonly languages = citationLanguages;
   readonly outputs = citationOutputs;
@@ -64,7 +67,7 @@ export class WorkCitationComponent {
   private readonly work = computed(() => {
     const item = this.item();
     const uris = item.allMetadataValues('dc.identifier.uri').map((uri) => uri.trim());
-    return citationMetadata(item.uuid, item.metadata, permanentLink(uris, this.pageUrl()));
+    return citationMetadata(item.uuid, item.metadata, permanentLink(uris, this.pageUrl()), this.program());
   });
   private dialog?: NgbModalRef;
   private generation = 0;
@@ -78,10 +81,22 @@ export class WorkCitationComponent {
     });
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (this.dialog && changes['program']) {
+      void this.generate();
+    }
+  }
+
   open(content: TemplateRef<unknown>): void {
     const location = this.doc.defaultView?.location;
     this.pageUrl.set(location ? location.origin + location.pathname : '');
-    this.dialog = this.modals.open(content, { ariaLabelledBy: 'work-citation-title', size: 'lg', scrollable: true });
+    const dialog = this.modals.open(content, { ariaLabelledBy: 'work-citation-title', size: 'lg', scrollable: true });
+    this.dialog = dialog;
+    dialog.hidden.subscribe(() => {
+      if (this.dialog === dialog) {
+        this.dialog = undefined;
+      }
+    });
     void this.generate();
   }
 

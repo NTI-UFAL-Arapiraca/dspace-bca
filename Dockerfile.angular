@@ -53,6 +53,10 @@ RUN node /tmp/apply-subject-suggestions.mjs \
 COPY frontend/patches/apply-collection-level.mjs /tmp/apply-collection-level.mjs
 RUN node /tmp/apply-collection-level.mjs /app/src/app/collection-page/collection-form
 
+# Keep program metadata in the collection editor only.
+COPY frontend/patches/apply-item-collection-program-fields.mjs /tmp/apply-item-collection-program-fields.mjs
+RUN node /tmp/apply-item-collection-program-fields.mjs /app/src/app/dso-shared/dso-edit-metadata
+
 # Keep Person search navigation local to its results, including smooth scrolling.
 COPY frontend/overrides/person-search-navigation*.ts /app/src/app/
 COPY frontend/patches/apply-person-search-navigation.mjs /tmp/apply-person-search-navigation.mjs

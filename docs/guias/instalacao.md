@@ -240,3 +240,11 @@ uv run --project ../dspace-migration python scripts/prepare_collection_levels.py
 
 Valores já preenchidos são mantidos, e nomes não reconhecidos ficam sem nível.
 Em coleções novas, escolha o **Nível do curso** no formulário da coleção.
+
+## Programa de pós-graduação da coleção
+
+No formulário de edição da coleção, preencha **Programa de pós-graduação** e
+**Código CAPES do programa**. Depois de salvar, abra um trabalho da coleção
+e confira o nome e o link para a Plataforma Sucupira em **Dados acadêmicos**.
+Para preencher coleções existentes com os dados confirmados do legado,
+consulte o [guia de migração](../../../dspace-migration/docs/guias/migracao.md#programas-de-pós-graduação-e-sucupira).

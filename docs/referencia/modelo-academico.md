@@ -55,8 +55,6 @@ Os campos do acervo ficam assim:
 | Informação | Campo |
 | --- | --- |
 | Curso | `local.course.name` |
-| Programa de pós-graduação | `local.program.name` |
-| Código CAPES do programa | `local.program.capes` |
 | Campus | `local.campus.name` |
 | Grande área CNPq | `local.cnpq.area` |
 | Ano de publicação | `dc.date.issued` |
@@ -82,10 +80,11 @@ cada valor é um link para a busca de trabalhos filtrada pela faceta `cnpq`;
 não substitui as palavras-chave de `dc.subject`. Os quatro campos
 de pessoas usam seleção de cadastro existente. Se a pessoa ainda não existir,
 a biblioteca a cadastra na coleção Pessoas e depois a seleciona no trabalho.
-O programa de pós-graduação e seu código CAPES são opcionais e editáveis em
-**Dados acadêmicos**. Com um código válido, a página do trabalho oferece o
-link **Ver na Plataforma Sucupira**. Na migração, somente dissertações com uma
-correspondência confirmada recebem os dois campos automaticamente.
+O nome do programa (`local.program.name`) e o código CAPES (`local.program.capes`)
+são opcionais e editáveis no formulário da coleção. A página de cada trabalho
+exibe os dados da sua coleção proprietária e oferece o link **Ver na Plataforma
+Sucupira** quando o código é válido. A migração preenche as coleções com
+correspondência confirmada.
 Veja a [RFC 0031](../../rfc/0031-programas-de-pos-graduacao.md).
 
 Nos formulários de submissão e edição, o campo repetível `dc.subject`

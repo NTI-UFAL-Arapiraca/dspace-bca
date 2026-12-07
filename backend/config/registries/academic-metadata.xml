@@ -13,13 +13,13 @@
     <schema>local</schema>
     <element>program</element>
     <qualifier>name</qualifier>
-    <scope_note>Nome oficial do programa de pós-graduação associado ao trabalho.</scope_note>
+    <scope_note>Nome oficial do programa de pós-graduação da coleção.</scope_note>
   </dc-type>
   <dc-type>
     <schema>local</schema>
     <element>program</element>
     <qualifier>capes</qualifier>
-    <scope_note>Código do programa na Plataforma Sucupira, com 11 dígitos, a letra P e um dígito verificador.</scope_note>
+    <scope_note>Código do programa da coleção na Plataforma Sucupira, com 11 dígitos, a letra P e um dígito verificador.</scope_note>
   </dc-type>
   <dc-type>
     <schema>local</schema>

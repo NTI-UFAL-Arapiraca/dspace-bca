@@ -50,7 +50,7 @@ function kindOf(type?: string): WorkKind {
   return 'other';
 }
 
-export function citationMetadata(id: string, metadata: MetadataMap, url: string): CitationMetadata {
+export function citationMetadata(id: string, metadata: MetadataMap, url: string, collectionProgram?: string): CitationMetadata {
   const first = (...fields: string[]): string | undefined =>
     fields.flatMap((field) => values(metadata, field))[0];
 
@@ -72,7 +72,7 @@ export function citationMetadata(id: string, metadata: MetadataMap, url: string)
     authors: [...new Set(authors.length ? authors : values(metadata, 'dc.creator'))],
     year: first('dc.date.issued')?.match(/^\d{4}(?=$|-)/)?.[0],
     degree: first('thesis.degree.name', 'dc.type.degree'),
-    program: first('local.program.name', 'thesis.degree.discipline') ?? (isCourseCompletion ? first('local.course.name') : undefined),
+    program: collectionProgram || (first('thesis.degree.discipline') ?? (isCourseCompletion ? first('local.course.name') : undefined)),
     publisher: kind === 'academic' ? first('thesis.degree.grantor', 'dc.publisher') : first('dc.publisher'),
     place: first('dc.publisher.place'),
     journal: first('oaire.citation.title', 'journal.title', 'dc.relation.ispartof'),
