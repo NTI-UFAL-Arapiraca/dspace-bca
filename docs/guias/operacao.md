@@ -48,7 +48,19 @@ Após a API voltar, confira o login na interface e execute os passos de
 
 ## Reindexar
 
-Depois de alterações em lote, restauração ou mudança de URLs públicas:
+Depois de alterações em lote, restauração ou mudança de URLs públicas,
+execute os três comandos do ambiente escolhido. Na migração, faça isso
+depois de conferir as permissões e gravar os vínculos.
+
+**Local**
+
+```bash
+docker exec d10dev-dspace /dspace/bin/dspace index-discovery -b
+docker exec d10dev-dspace /dspace/bin/dspace oai import -c
+docker exec d10dev-dspace /dspace/bin/dspace generate-sitemaps
+```
+
+**Produção**
 
 ```bash
 docker compose --env-file .env -p d10 \
@@ -78,14 +90,38 @@ docker compose --env-file .env -p d10 \
 
 ## Importar um lote (escrita no SAF)
 
-O `dspace-migration` importa dentro do container `dspace`, que normalmente
-monta o SAF somente leitura. Para uma importação, recrie o backend com o
-overlay de migração; ao terminar, volte ao Compose normal. Os comandos de
-importação em si ficam no
-[roteiro de migração](../../../dspace-migration/docs/guias/migracao.md#produção).
+Configure `DSPACE_SAF_HOST_DIR` no arquivo de ambiente do destino com o
+caminho absoluto do lote. Use esse mesmo caminho em `SAF_BUNDLE_DIR` no
+`.env` da migração. A pasta deve existir no host Docker e permitir ao
+backend gravar os mapfiles. Os comandos de importação ficam no
+[roteiro de migração](../../../dspace-migration/docs/guias/migracao.md#3-criar-as-coleções-e-importar).
+
+### Montagem local
+
+O Compose de desenvolvimento monta o SAF em modo gravável. Se o backend já
+estava em execução quando o caminho do lote mudou, recrie apenas o serviço
+`dspace` com o comando abaixo para aplicar o novo bind mount.
 
 ```bash
-# antes: valide e habilite a escrita no SAF
+docker compose --env-file .env.development -p d10dev \
+  -f docker-compose-rest.yml -f docker-compose-dev.yml \
+  up -d --no-build --no-deps --force-recreate dspace
+```
+
+### Montagem de produção
+
+O Compose de produção deste repositório monta o SAF em modo gravável,
+conforme a [RFC 0024](../../rfc/0024-mounts-producao-e-prefixo-rest.md).
+Confira a montagem real do servidor. Se ela já estiver gravável e tiver o
+caminho do lote, siga para a conferência abaixo. Se apenas o caminho mudou,
+[recrie com a composição habitual](#restaurar-a-montagem-de-produção).
+
+Se o ambiente usa uma montagem somente leitura, habilite a escrita durante
+a janela de migração. Mantenha os arquivos da composição habitual do
+servidor e acrescente `docker-compose-migration.yml` por último. Os comandos
+abaixo usam a composição padrão do repositório.
+
+```bash
 docker compose --env-file .env -p d10 \
   -f docker-compose-dist.yml -f docker-compose-rest.yml -f docker-compose-prod.yml \
   -f docker-compose-migration.yml config --quiet
@@ -93,16 +129,47 @@ docker compose --env-file .env -p d10 \
 docker compose --env-file .env -p d10 \
   -f docker-compose-dist.yml -f docker-compose-rest.yml -f docker-compose-prod.yml \
   -f docker-compose-migration.yml up -d --no-build --force-recreate dspace
+```
 
-# depois: restaure a montagem somente leitura
+### Conferir a montagem e as permissões
+
+Aguarde a API voltar. Antes da importação, confira o caminho no host, a
+escrita no SAF e a proteção de documentos administrativos com os comandos
+abaixo.
+
+```bash
+dspace_container=d10dev-dspace    # use dspace em produção
+docker inspect --format '{{range .Mounts}}{{if eq .Destination "/dspace/saf_bundle"}}{{.Source}} (gravável: {{.RW}}){{end}}{{end}}' "$dspace_container"
+docker exec "$dspace_container" sh -ec '
+  test -s /dspace/saf_bundle/people.json
+  test -s /dspace/saf_bundle/access_policies.json
+  test -w /dspace/saf_bundle
+'
+docker exec "$dspace_container" /dspace/bin/dspace dsprop -p core.authorization.restricted-bundle
+```
+
+O caminho exibido deve corresponder ao lote desta execução, com
+`gravável: true`. A última consulta deve incluir `ADMINISTRATIVE`. Se a
+propriedade estiver ausente, confira os mounts de configuração e a
+[RFC 0033](../../rfc/0033-documentos-administrativos-restritos.md) antes de
+importar.
+
+### Restaurar a montagem de produção
+
+Use este comando para aplicar um novo caminho do SAF na composição padrão
+do repositório ou para voltar a ela depois de usar o overlay.
+
+```bash
 docker compose --env-file .env -p d10 \
   -f docker-compose-dist.yml -f docker-compose-rest.yml -f docker-compose-prod.yml \
   up -d --no-build --force-recreate dspace
 ```
 
-Aguarde a API e confirme que a pasta do lote aparece em `/dspace/saf_bundle`
-no container `dspace`. `DSPACE_SAF_HOST_DIR` precisa apontar para a pasta do
-lote e ser gravável pelo DSpace, para os mapfiles.
+Se o servidor usa uma configuração adicional de somente leitura,
+mantenha-a ao retirar o overlay de migração. Aguarde a API voltar e repita
+o `docker inspect` da montagem para o container `dspace`. Confirme o modo
+habitual do servidor. No Compose padrão do repositório, a montagem
+continua gravável.
 
 ## Verificação
 
@@ -120,12 +187,16 @@ curl --fail 'https://repo.interno.example.org/repositorio-server/oai/request?ver
 - [ ] PDF público acessível e PDF embargado protegido, com acesso anônimo.
 - [ ] GeoIP em `/repositorio/health` e logs dos serviços sem erros.
 
-**Local (CORS e SEO).** Abra a interface por `http://localhost:4000`, sem
-misturar URLs de produção, e confira:
+**Local.** Abra a interface por `http://localhost:4000`. Para os sitemaps do
+ambiente de desenvolvimento, consulte o backend diretamente com os
+comandos abaixo.
 
 ```bash
 curl --fail -D - -o /dev/null \
   -H 'Origin: http://localhost:4000' http://localhost:8080/server/api
+curl --fail http://localhost:8080/server/sitemaps/sitemap_index.xml
+curl --fail http://localhost:8080/server/sitemaps/sitemap_index.html
+curl --fail 'http://localhost:8080/server/oai/request?verb=Identify'
 ```
 
 A resposta deve conter `Access-Control-Allow-Origin: http://localhost:4000`.
@@ -177,6 +248,7 @@ limites na [referência de implantação](../referencia/implantacao.md#contas-e-
 | Propriedade do modelo não encontrada | Backend recriado com os mounts e o novo `rest.cfg`; arquivos legíveis no host. |
 | Falha de login na preparação | URL da API, e-mail e senha do administrador no `.env` da migração. |
 | Falha em `apply-people`, mapfiles ou handles de um lote | [Retomada da migração](../../../dspace-migration/docs/guias/migracao.md#retomar). |
+| Nível de segurança de `person.email` descartado | Confira os níveis permitidos em `metadata-security.cfg` e a regra `metadata.hide.person.email`. Teste na API anônima se o campo fica oculto. |
 | Erro de `dc.contributor.coadvisor` ao criar conta | Recrie o backend e rode o `registry-loader` da [instalação](instalacao.md#metadados-e-administrador) antes de criar a conta. |
 | Projeto de migração não encontrado | Caminho do `.env`; `--migration-dir` ou `DSPACE_MIGRATION_DIR` apontando para a raiz com `pyproject.toml`. |
 | Coleção Pessoas sem tipo | Administração da coleção; selecione `Person` quando adequado e confira o conteúdo. |

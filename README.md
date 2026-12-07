@@ -69,4 +69,4 @@ O workflow do GitHub Actions compila o tema e publica a imagem Angular no GHCR e
 - [Configuração do backend](backend/README.md)
 - [Personalização do tema Angular](frontend/themes/custom/README.md)
 - [Decisões registradas nas RFCs](rfc/README.md)
-- [Migração do acervo legado](../dspace-migration/docs/README.md)
+- [Roteiro de migração do acervo legado](../dspace-migration/docs/guias/migracao.md): geração do SAF, importação e revisão em local e produção.

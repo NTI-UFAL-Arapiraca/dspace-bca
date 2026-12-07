@@ -243,9 +243,11 @@ a opção de somente leitura e não cria o arquivo no host; ao trocá-lo, recrie
 `DSPACE_SAF_HOST_DIR` identifica a pasta do host montada em
 `/dspace/saf_bundle`. Sem essa variável, a configuração base usa
 `SAF_BUNDLE_DIR` e depois `../saf_bundle`. A produção exige o caminho
-explícito. O mount permite escrita para que o importador grave os mapfiles;
-use o overlay de migração durante a importação. O Compose de produção não
-publica portas extras.
+explícito. As composições padrão de desenvolvimento e produção montam o
+SAF com escrita para o importador criar os mapfiles. Em um servidor que
+usa montagem somente leitura, o overlay de migração permite habilitar a
+escrita durante a importação. Veja
+[como preparar a montagem](../guias/operacao.md#importar-um-lote-escrita-no-saf).
 
 `cli.yml` utiliza a rede e o assetstore do projeto indicado por `-p`.
 Os overrides acadêmicos são montados tanto na CLI quanto no backend REST.

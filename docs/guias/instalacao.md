@@ -1,9 +1,9 @@
 # Instalação
 
-Roteiro único: ambiente local, servidor de produção, metadados, administrador
-e coleção Pessoas. Execute um comando por vez, na raiz de `dspace-bca`, e pare
-se algum falhar. A importação dos trabalhos fica na
-[migração](../../../dspace-migration/docs/guias/migracao.md).
+Este guia prepara o DSpace para uso local ou em produção. Execute um comando
+por vez, na raiz de `dspace-bca`. Para migrar ou remigrar o acervo, comece pelo
+[roteiro da migração](../../../dspace-migration/docs/guias/migracao.md) e
+volte aqui na etapa de preparação do destino.
 
 **Ambientes.** Local usa o projeto `d10dev` (`.env.development`,
 `docker-compose-rest.yml` + `docker-compose-dev.yml`); produção usa `d10`
@@ -47,6 +47,24 @@ Para encerrar preservando os dados:
 docker compose --env-file .env.development -p d10dev \
   -f docker-compose-rest.yml -f docker-compose-dev.yml down
 ```
+
+### Reinicializar um destino local descartável
+
+Para começar de um banco vazio, confirme que os dados de `d10dev` podem ser
+descartados. O comando abaixo apaga o PostgreSQL, o assetstore, o Solr e o
+volume de sitemaps **do projeto local**.
+
+```bash
+docker compose --env-file .env.development -p d10dev \
+  -f docker-compose-rest.yml -f docker-compose-dev.yml down --volumes
+```
+
+O SAF está em uma pasta do host e fica preservado. Use uma pasta nova para
+o próximo lote e atualize `DSPACE_SAF_HOST_DIR` antes de
+[subir o DSpace local](#local). Registre os metadados, recrie o administrador
+e prepare a coleção Pessoas novamente. O script de preparação registra o
+novo UUID. O PostgreSQL legado pertence ao projeto `biblioteca-migracao` e
+pode ser reutilizado.
 
 ## Produção
 
@@ -155,7 +173,8 @@ o `dspace-migration` escreve
 Se o administrador já existe e um campo não estiver registrado, rode-o antes
 de continuar.
 
-O cadastro público está desativado; crie a conta administrativa pela CLI:
+O cadastro público está desativado. Em destino novo, crie a conta
+administrativa pela CLI:
 
 ```bash
 # local
@@ -168,8 +187,14 @@ docker compose --env-file .env -p d10 \
   exec dspace /dspace/bin/dspace create-administrator
 ```
 
-Em produção, teste login, upload e envio de e-mail. Guarde e-mail e senha
-dessa conta no `.env` da migração (`DSPACE_API_USER`, `DSPACE_API_PASSWORD`).
+Se passar o idioma explicitamente em `create-administrator`, use
+`-c pt-BR` para português do Brasil. A variante `pt_BR` faz o navegador
+bloquear requisições da sessão autenticada por CORS. Depois do login,
+confira se a página inicial e a busca de trabalhos carregam.
+
+Em produção, teste também upload e envio de e-mail. Para a migração, guarde
+e-mail e senha da conta administrativa no `.env` de `dspace-migration`
+(`DSPACE_API_USER`, `DSPACE_API_PASSWORD`).
 
 ## Coleção Pessoas
 
@@ -179,9 +204,10 @@ importa trabalhos nem cria contas.
 Requer `uv` e `dspace-migration` com sua
 [preparação](../../../dspace-migration/docs/guias/migracao.md#preparação)
 concluída. No `.env` da migração, confira `DSPACE_API_URL`,
-`DSPACE_API_USER` e `DSPACE_API_PASSWORD` do destino escolhido; deixe
-`DSPACE_PERSON_COLLECTION_UUID` vazio na primeira preparação ou informe uma
-coleção Person existente nesse mesmo destino.
+`DSPACE_API_USER` e `DSPACE_API_PASSWORD` do destino escolhido. Deixe
+`DSPACE_PERSON_COLLECTION_UUID` vazio na primeira preparação ou após
+reinicializar o banco local. Para reutilizar uma coleção, informe o UUID da
+coleção Person existente no mesmo destino.
 
 ```bash
 # local
@@ -217,9 +243,8 @@ docker compose --env-file .env -p d10 \
   restart dspace
 ```
 
-Siga para o
-[piloto local](../../../dspace-migration/docs/guias/migracao.md#piloto-local)
-ou a [migração em produção](../../../dspace-migration/docs/guias/migracao.md#produção).
+Na migração, siga para a
+[conferência da montagem do SAF](operacao.md#importar-um-lote-escrita-no-saf).
 Campos, plugins e entidades: [modelo acadêmico](../referencia/modelo-academico.md).
 Atualizações e verificação: [operação](operacao.md).
 
