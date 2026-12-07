@@ -18,6 +18,10 @@ Nas requisições ao backend, o proxy interno envia
 `/server/`.
 Certificados e porta 443 pertencem ao proxy institucional.
 
+O proxy interno emite logs de acesso JSON no stdout. O formato registra
+status e tempos por grupo de rotas. Veja o [guia de observabilidade](../guias/observabilidade.md)
+para coleta e verificações pela stack institucional.
+
 | Caminho público | Destino interno |
 | --- | --- |
 | `/repositorio/` | `dspace-angular:4000`, preservando o prefixo |

@@ -6,6 +6,7 @@
 | --- | --- |
 | Instalar local ou em produção, registrar metadados, criar o administrador e preparar a coleção Pessoas | [Instalação](guias/instalacao.md) |
 | Atualizar, reindexar, verificar, fazer backup, validar e diagnosticar | [Operação](guias/operacao.md) |
+| Monitorar a disponibilidade e inspecionar os logs do proxy | [Observabilidade](guias/observabilidade.md) |
 | Gerar o SAF, importar e revisar um lote local ou de produção | [Roteiro da migração](../../dspace-migration/docs/guias/migracao.md) |
 
 ## Referência de funcionamento
