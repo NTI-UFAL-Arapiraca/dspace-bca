@@ -22,6 +22,15 @@ O proxy interno emite logs de acesso JSON no stdout. O formato registra
 status e tempos por grupo de rotas. Veja o [guia de observabilidade](../guias/observabilidade.md)
 para coleta e verificações pela stack institucional.
 
+O overlay de produção `docker-compose-observability.yml` adiciona exporters
+na rede Docker e rotas autenticadas sob `/repositorio-metrics/`. O proxy
+institucional recebe a consulta da VM de monitoramento por HTTPS e encaminha
+o prefixo por HTTP ao proxy interno, na rede entre servidores.
+
+O overlay independente `docker-compose-apm.yml` acrescenta agentes à JVM
+REST e aos workers SSR e envia traces por HTTPS à ingestão central. Veja
+[os requisitos de rede e autenticação](../guias/observabilidade.md#elastic-apm-para-rest-e-ssr).
+
 | Caminho público | Destino interno |
 | --- | --- |
 | `/repositorio/` | `dspace-angular:4000`, preservando o prefixo |

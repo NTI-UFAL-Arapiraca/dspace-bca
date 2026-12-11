@@ -1,0 +1,48 @@
+# Apply after the production Compose files. May be combined with metrics.
+x-apm-environment: &apm-environment
+  ELASTIC_APM_SERVER_URL: ${DSPACE_APM_SERVER_URL:?Defina DSPACE_APM_SERVER_URL}
+  ELASTIC_APM_ENVIRONMENT: "${DSPACE_APM_ENVIRONMENT:-production}"
+  ELASTIC_APM_TRANSACTION_SAMPLE_RATE: "${DSPACE_APM_SAMPLE_RATE:-0.1}"
+  ELASTIC_APM_CAPTURE_BODY: "off"
+  ELASTIC_APM_CAPTURE_HEADERS: "false"
+  ELASTIC_APM_CENTRAL_CONFIG: "false"
+  ELASTIC_APM_VERIFY_SERVER_CERT: "true"
+
+services:
+  dspace:
+    environment:
+      <<: *apm-environment
+      ELASTIC_APM_SERVICE_NAME: dspace-bca-rest
+      ELASTIC_APM_APPLICATION_PACKAGES: org.dspace
+      DSPACE_APM_JAVA_AGENT: /opt/dspace/elastic-apm-agent.jar
+    volumes:
+      - type: bind
+        source: ${DSPACE_APM_JAVA_AGENT_FILE:?Defina DSPACE_APM_JAVA_AGENT_FILE}
+        target: /opt/dspace/elastic-apm-agent.jar
+        read_only: true
+        bind:
+          create_host_path: false
+    secrets:
+      - dspace_apm_token
+
+  dspace-angular:
+    entrypoint: ["pm2-runtime", "start", "/etc/dspace-apm/pm2.config.cjs"]
+    command: ["--json"]
+    environment:
+      <<: *apm-environment
+      ELASTIC_APM_SERVICE_NAME: dspace-bca-ssr
+    volumes:
+      - type: bind
+        source: ${DSPACE_APM_NODE_AGENT_DIR:?Defina DSPACE_APM_NODE_AGENT_DIR}
+        target: /opt/dspace/apm-node
+        read_only: true
+        bind:
+          create_host_path: false
+      - ./observability/apm/pm2.config.cjs:/etc/dspace-apm/pm2.config.cjs:ro
+      - ./observability/apm/start-node.cjs:/etc/dspace-apm/start-node.cjs:ro
+    secrets:
+      - dspace_apm_token
+
+secrets:
+  dspace_apm_token:
+    file: ${DSPACE_APM_TOKEN_FILE:?Defina DSPACE_APM_TOKEN_FILE}

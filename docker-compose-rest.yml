@@ -110,9 +110,25 @@ services:
     - '-c'
     - |
       set -e
+      java_agent=()
+      if [[ -n "$${DSPACE_APM_JAVA_AGENT:-}" ]]; then
+        test -r "$$DSPACE_APM_JAVA_AGENT"
+        if [[ "$$ELASTIC_APM_SERVER_URL" != https://* ]]; then
+          echo "DSPACE_APM_SERVER_URL deve usar HTTPS" >&2
+          exit 1
+        fi
+        if ! apm_token="$$(cat /run/secrets/dspace_apm_token)" || [[ -z "$$apm_token" ]]; then
+          echo "Token do Elastic APM ausente ou ilegível" >&2
+          exit 1
+        fi
+        java_agent+=("-javaagent:$$DSPACE_APM_JAVA_AGENT")
+      fi
       while (!</dev/tcp/dspacedb/5432) > /dev/null 2>&1; do sleep 1; done;
       /dspace/bin/dspace database migrate
-      exec java -jar /dspace/webapps/server-boot.jar
+      if [[ -n "$${DSPACE_APM_JAVA_AGENT:-}" ]]; then
+        export ELASTIC_APM_SECRET_TOKEN="$$apm_token"
+      fi
+      exec java "$${java_agent[@]}" -jar /dspace/webapps/server-boot.jar
   # DSpace database container
   dspacedb:
     container_name: dspacedb

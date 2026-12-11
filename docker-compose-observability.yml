@@ -1,0 +1,91 @@
+# Apply after the three production Compose files.
+services:
+  dspace-proxy:
+    volumes:
+      - ./proxy/metrics/routes.conf:/etc/nginx/dspace-metrics/routes.conf:ro
+      - ./proxy/metrics/upstream.conf:/etc/nginx/dspace-metrics-upstream.conf:ro
+    secrets:
+      - dspace_metrics_htpasswd
+
+  dspace-postgres-exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.19.1
+    environment:
+      DATA_SOURCE_URI: "dspacedb:5432/dspace?sslmode=disable"
+      DATA_SOURCE_USER: dspace_monitor
+      DATA_SOURCE_PASS_FILE: /run/secrets/dspace_metrics_pg_password
+      PG_EXPORTER_DISABLE_SETTINGS_METRICS: "true"
+    secrets:
+      - dspace_metrics_pg_password
+    networks: [dspacenet]
+    depends_on:
+      dspacedb:
+        condition: service_healthy
+    restart: unless-stopped
+
+  dspace-solr-exporter:
+    image: "${DOCKER_REGISTRY:-docker.io}/${DOCKER_OWNER:-dspace}/dspace-solr:${DSPACE_VER:-dspace-10.1}"
+    command:
+      - solr-exporter
+      - --base-url
+      - http://dspacesolr:8983/solr
+      - --config-file
+      - /etc/solr-exporter/metrics.xml
+      - --scrape-interval
+      - "15"
+    volumes:
+      - ./observability/solr-metrics.xml:/etc/solr-exporter/metrics.xml:ro
+    networks: [dspacenet]
+    depends_on:
+      - dspacesolr
+    restart: unless-stopped
+
+  dspace-node-exporter:
+    image: prom/node-exporter:v1.10.2
+    command:
+      - --path.rootfs=/host
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - --collector.disable-defaults
+      - --collector.cpu
+      - --collector.meminfo
+      - --collector.loadavg
+      - --collector.filesystem
+      - --collector.diskstats
+    volumes:
+      - /:/host:ro,rslave
+    networks: [dspacenet]
+    restart: unless-stopped
+
+  dspace-cadvisor:
+    image: ghcr.io/google/cadvisor:0.55.1
+    command:
+      - --docker_only=true
+      - --disable_root_cgroup_stats=true
+      - --store_container_labels=false
+      - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service
+      - --enable_metrics=cpu,memory,diskIO,network
+    cgroup: host
+    volumes:
+      - /:/rootfs:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DSPACE_METRICS_CONTAINERD_SOCKET:-/run/containerd/containerd.sock}
+        target: /run/containerd/containerd.sock
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [dspacenet]
+    restart: unless-stopped
+
+secrets:
+  dspace_metrics_htpasswd:
+    file: ${DSPACE_METRICS_HTPASSWD_FILE:?Defina DSPACE_METRICS_HTPASSWD_FILE}
+  dspace_metrics_pg_password:
+    file: ${DSPACE_METRICS_PG_PASSWORD_FILE:?Defina DSPACE_METRICS_PG_PASSWORD_FILE}

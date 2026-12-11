@@ -49,7 +49,7 @@ O workflow do GitHub Actions compila o tema e publica a imagem Angular no GHCR e
 
 | Caminho | Responsabilidade |
 | --- | --- |
-| `docker-compose-*.yml` | Serviços e overlays de produção, desenvolvimento, acesso local e migração. |
+| `docker-compose-*.yml` | Serviços e overlays de produção, desenvolvimento, acesso local, migração e observabilidade. |
 | `proxy/nginx.conf` | Rotas HTTP para Angular e REST, com cabeçalhos de proxy. |
 | `backend/config/` | Metadados, formulários, autoridades, Discovery e propriedades REST. |
 | `frontend/config/` | Configuração Angular carregada em runtime. |

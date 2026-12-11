@@ -5,6 +5,11 @@ produção (projeto `d10`, raiz de `dspace-bca`, serviços iniciados); no
 desenvolvimento use `.env.development`, `-p d10dev` e
 `docker-compose-rest.yml` + `docker-compose-dev.yml`.
 
+Se a produção usa os overlays de
+[observabilidade](observabilidade.md), mantenha
+`-f docker-compose-observability.yml` e/ou `-f docker-compose-apm.yml` nos
+comandos que recriam serviços, de acordo com os overlays ativos.
+
 ## Atualizar
 
 Mudanças no tema, componentes, patches ou `frontend/overrides/robots.txt.ejs`

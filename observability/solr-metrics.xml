@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+  <rules>
+    <metrics>
+      <lst name="request">
+        <lst name="query">
+          <str name="path">/admin/metrics</str>
+          <lst name="params">
+            <str name="group">jvm,core</str>
+          </lst>
+        </lst>
+        <arr name="jsonQueries">
+          <str>
+            .metrics["solr.jvm"] | to_entries | .[] |
+            select(.key == "memory.heap.used" or .key == "memory.heap.max") |
+            {
+              name: "dspace_solr_jvm_heap_bytes",
+              type: "GAUGE",
+              help: "Solr JVM heap size in bytes.",
+              label_names: ["kind"],
+              label_values: [(.key | split(".") | last)],
+              value: .value
+            }
+          </str>
+          <str>
+            .metrics | to_entries | .[] | select(.key | startswith("solr.core.")) as $core |
+            $core.value | to_entries | .[] |
+            select(.key | startswith("QUERY.") and endswith(".requestTimes")) |
+            {
+              name: "dspace_solr_query_requests_total",
+              type: "COUNTER",
+              help: "Solr query operations by core and handler.",
+              label_names: ["core", "handler"],
+              label_values: [($core.key | ltrimstr("solr.core.")), (.key | split(".")[1])],
+              value: .value.count
+            }
+          </str>
+          <str>
+            .metrics | to_entries | .[] | select(.key | startswith("solr.core.")) |
+            select(.value["INDEX.sizeInBytes"] != null) |
+            {
+              name: "dspace_solr_index_bytes",
+              type: "GAUGE",
+              help: "Solr index size in bytes by core.",
+              label_names: ["core"],
+              label_values: [(.key | ltrimstr("solr.core."))],
+              value: .value["INDEX.sizeInBytes"]
+            }
+          </str>
+        </arr>
+      </lst>
+    </metrics>
+  </rules>
+</config>
