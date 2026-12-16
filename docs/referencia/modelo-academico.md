@@ -177,4 +177,5 @@ rolam até a seção de resultados, respeitando a preferência por movimento
 reduzido. A URL continua compartilhável; Voltar restaura o filtro e a posição
 anterior. O patch `apply-person-search-navigation.mjs`, aplicado nas imagens de
 desenvolvimento e produção, coordena os resolvers, o indicador de carregamento
-e a rolagem. As demais páginas conservam o comportamento de navegação do DSpace.
+e a rolagem. Nas demais páginas, a navegação sem âncora volta ao topo
+imediatamente, incluindo a abertura de um trabalho pela lista da página inicial.

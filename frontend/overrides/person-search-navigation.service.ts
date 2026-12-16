@@ -50,13 +50,11 @@ export class PersonSearchNavigationService {
       return;
     }
 
-    // Preserve the upstream top/anchor behavior for navigation outside Person search.
-    if (event.position) {
-      this.viewport.scrollToPosition([0, 0], { behavior: 'instant' });
-    } else if (event.anchor) {
+    if (!event.position && event.anchor) {
       this.viewport.scrollToAnchor(event.anchor);
     } else {
-      this.viewport.scrollToPosition([0, 0]);
+      // New pages must start at the top even when the document uses smooth scrolling.
+      this.viewport.scrollToPosition([0, 0], { behavior: 'instant' });
     }
   }
 }
