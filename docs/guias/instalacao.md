@@ -140,11 +140,12 @@ docker compose --env-file .env -p d10 \
   logs --tail=80 dspace dspace-angular dspace-proxy
 
 curl --fail -H 'Host: repo.interno.example.org' \
-  -H 'X-Forwarded-Proto: https' http://localhost:80/repositorio-server/api
+  http://localhost:80/repositorio-server/api
 ```
 
-Troque o domínio ilustrativo e confira também as URLs públicas da interface e
-da API. Somente o proxy deve publicar a porta 80.
+Troque o domínio ilustrativo e confira se `dspaceUI`, `dspaceServer` e
+`_links.self.href` usam as URLs públicas configuradas. Teste a interface e a API
+pelo proxy institucional. Somente o proxy deve publicar a porta 80.
 
 ## Metadados e administrador
 

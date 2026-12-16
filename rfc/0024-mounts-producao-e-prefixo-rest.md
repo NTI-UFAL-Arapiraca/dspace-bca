@@ -15,6 +15,8 @@ pelo contexto `/server` ao encaminhar a requisição.
 - manter o bind do SAF de produção com escrita habilitada para a importação;
 - montar o arquivo GeoLite2 sem `read_only` no serviço backend;
 - enviar `X-Forwarded-Prefix: /repositorio-server` nas requisições ao backend;
+- usar o esquema de `DSPACE_PUBLIC_ORIGIN` em `X-Forwarded-Proto` e caminhos
+  relativos à origem do navegador nos redirecionamentos de barra final;
 - manter a publicação de portas de produção restrita ao proxy interno na porta
   80.
 

@@ -31,6 +31,10 @@ services:
   dspace-proxy:
     image: docker.io/library/nginx:1.30.5-alpine3.24@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94
     restart: unless-stopped
+    environment:
+      DSPACE_PUBLIC_ORIGIN: ${DSPACE_PUBLIC_ORIGIN:?Defina DSPACE_PUBLIC_ORIGIN sem caminho}
+      NGINX_ENVSUBST_FILTER: '^DSPACE_PUBLIC_ORIGIN'
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx
     depends_on:
       dspace:
         condition: service_started
@@ -43,7 +47,7 @@ services:
       - published: 80
         target: 80
     volumes:
-      - ./proxy/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./proxy/nginx.conf:/etc/nginx/templates/nginx.conf.template:ro
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
       interval: 30s

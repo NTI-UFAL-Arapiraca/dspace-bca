@@ -12,8 +12,11 @@ os arquivos XML e HTML gerados.
 
 A produção combina `docker-compose-dist.yml`, `docker-compose-rest.yml` e
 `docker-compose-prod.yml`. Somente `dspace-proxy` publica a porta 80. O proxy
-institucional termina TLS e preserva `Host` e `X-Forwarded-*` até o backend.
-Nas requisições ao backend, o proxy interno envia
+institucional termina TLS e encaminha o host público e o IP do cliente.
+O proxy interno gera sua configuração na inicialização e usa o esquema de
+`DSPACE_PUBLIC_ORIGIN` em `X-Forwarded-Proto`. Os redirecionamentos para os
+prefixos com barra final usam caminhos relativos à origem do navegador.
+Nas requisições ao backend, o proxy interno também envia
 `X-Forwarded-Prefix: /repositorio-server` ao encaminhar ao contexto interno
 `/server/`.
 Certificados e porta 443 pertencem ao proxy institucional.
@@ -85,10 +88,11 @@ DSPACE_REST_SSL=false
 DSPACE_REST_PORT=80
 ```
 
-Alterar somente o `.env` não atualiza containers existentes. Com HTTPS, as
-três URLs usam `https://`, `DSPACE_REST_SSL` é `true` e `DSPACE_REST_PORT`
-é `443`. Essas opções descrevem a conexão do navegador com a API; a
-comunicação do proxy geral com o `dspace-proxy` continua HTTP na porta 80.
+Após mudar as URLs públicas no `.env`, recrie `dspace`, `dspace-angular` e
+`dspace-proxy`. Com HTTPS, as três URLs usam `https://`, `DSPACE_REST_SSL`
+é `true` e `DSPACE_REST_PORT` é `443`. Essas opções descrevem a conexão do
+navegador com a API. A comunicação do proxy geral com o `dspace-proxy`
+continua HTTP na porta 80.
 
 `DSPACE_PUBLIC_ORIGIN` é usado no CORS porque o cabeçalho `Origin` do
 navegador não inclui `/repositorio`. A sub-rede Docker `172.23.0.0/24` fornece IPs
