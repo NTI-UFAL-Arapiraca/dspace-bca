@@ -1,0 +1,34 @@
+## Enviado a quem pediu cópia de um documento restrito quando o pedido é aceito
+## e o acesso é dado por link.
+##
+## Parâmetros:
+##  {0} nome de quem pediu
+##  {1} URL do handle do item
+##  {2} título do item
+##  {3} nome de quem respondeu
+##  {4} e-mail de quem respondeu (não usado)
+##  {5} mensagem de quem respondeu
+##  {6} URL do item com o token de acesso
+##  {7} data de expiração do acesso (formato definido em requestitem.cfg)
+#set($subject = "${config.get('dspace.name')}: sua cópia de “${params[2]}” foi liberada")
+Olá, ${params[0]}.
+
+Seu pedido de cópia do(s) arquivo(s) do trabalho abaixo foi aceito. O link a seguir dá acesso aos arquivos pedidos. Ele é pessoal; não o compartilhe.
+
+Link de acesso: ${params[6]}
+
+    ${params[2]}
+    ${params[1]}
+#if( $params[7] )
+
+O acesso vale até ${params[7]}. Depois disso, faça um novo pedido na página do trabalho.
+#end
+#if( $params[5] )
+
+Mensagem de quem respondeu:
+
+${params[5]}
+#end
+
+Atenciosamente,
+Equipe do ${config.get('dspace.name')}

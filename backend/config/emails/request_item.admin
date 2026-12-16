@@ -1,0 +1,20 @@
+## E-mail enviado quando quem aprova um pedido de cópia pede que o item
+## ou arquivo passe a acesso aberto.
+##
+## Parâmetros: {0} handle do arquivo pedido, ou "all"
+##             {1} handle do item
+##             {2} token que identifica o pedido
+##             {3} nome de quem aprovou
+##             {4} e-mail de quem aprovou
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: pedido de acesso aberto")
+
+${params[3]} (${params[4]})
+pediu que o seguinte documento ou arquivo passe a acesso aberto:
+
+Handle do documento: ${params[1]}
+Arquivo: ${params[0]}
+Token: ${params[2]}
+
+Equipe do ${config.get('dspace.name')}

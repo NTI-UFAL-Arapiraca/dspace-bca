@@ -1,0 +1,26 @@
+## Notificação enviada quando um serviço conclui a revisão de um item.
+##
+## Parâmetros: {0} nome do serviço
+##             {1} título do item
+##             {2} URL do serviço
+##             {3} URL do item
+##             {4} nome de quem depositou
+##             {5} data da notificação LDN recebida
+##
+#set($subject = "${config.get('dspace.name')}: o serviço ${params[0]} revisou “${params[1]}”")
+
+O serviço ${params[0]} enviou uma notificação de revisão concluída
+para o item: ${params[1]}
+
+Detalhes:
+Item: ${params[1]}
+URL do item: ${params[3]}
+Depositado por: ${params[4]}
+
+Nova situação: REVISADO
+
+Serviço: ${params[0]}
+URL do serviço: ${params[2]}
+Data: ${params[5]}
+
+Equipe do ${config.get('dspace.name')}

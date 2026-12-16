@@ -1,0 +1,14 @@
+## E-mail enviado após o cadastro de uma nova conta (mail.welcome.enabled).
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "Boas-vindas ao ${config.get('dspace.name')}")
+Obrigado por se cadastrar. Sua conta já pode ser usada para assinar avisos de novos
+trabalhos nas coleções que escolher.
+
+A administração também pode dar à sua conta permissão para depositar trabalhos ou
+para editar e aprovar depósitos.
+
+Se precisar de ajuda com sua conta, escreva para ${config.get('mail.helpdesk')}.
+
+Equipe do ${config.get('dspace.name')}

@@ -1,0 +1,27 @@
+## E-mail com os dados preenchidos no formulário de contato.
+##
+## Parâmetros: {0} data atual
+##             {1} e-mail informado por quem escreveu
+##             {2} conta conectada
+##             {3} página em que a pessoa estava
+##             {4} cabeçalho HTTP User-Agent
+##             {5} id da sessão
+##             {6} a mensagem
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: mensagem do formulário de contato")
+
+Mensagem:
+
+${params[6]}
+
+
+Data: ${params[0]}
+E-mail: ${params[1]}
+Conectado como: ${params[2]}
+Página de origem: ${params[3]}
+Navegador: ${params[4]}
+Sessão: ${params[5]}
+
+Equipe do ${config.get('dspace.name')}

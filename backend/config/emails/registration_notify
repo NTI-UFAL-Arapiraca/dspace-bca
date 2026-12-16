@@ -1,0 +1,19 @@
+## Aviso de cadastro de nova conta
+##
+## Parâmetros: {0} nome da instância DSpace
+##             {1} URL da instância DSpace
+##             {2} nome
+##             {3} e-mail
+##             {4} data do cadastro
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: nova conta cadastrada")
+
+Uma nova conta foi cadastrada em ${params[0]} (${params[1]}):
+
+Nome:    ${params[2]}
+E-mail:  ${params[3]}
+Data:    ${params[4]}
+
+Equipe do ${config.get('dspace.name')}

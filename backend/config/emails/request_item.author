@@ -1,0 +1,34 @@
+## E-mail enviado à autoria de um item restrito quando alguém pede uma cópia.
+##
+## Parâmetros: 0 nome de quem pediu
+##             1 e-mail de quem pediu
+##             2 nome de um único arquivo, ou "all"
+##             3 handle do item
+##             4 título do item
+##             5 mensagem de quem pediu
+##             6 link para responder no repositório
+##             7 nome do autor responsável
+##             8 e-mail do autor responsável
+##             9 propriedade "dspace.name"
+##             10 propriedade "mail.helpdesk"
+#set($subject = "${config.get('dspace.name')}: pedido de cópia de “${params[4]}”")
+
+Olá, ${params[7]}.
+
+${params[0]} (${params[1]}) pediu, pelo ${params[9]}, uma cópia do(s) arquivo(s) do trabalho “${params[4]}” (${params[3]}), depositado por você.
+
+O pedido veio com esta mensagem:
+
+“${params[5]}”
+
+Para responder, abra o link abaixo. Nele você libera ou recusa o envio. Vale a pena responder em qualquer caso.
+
+${params[6]}
+
+SE VOCÊ NÃO É AUTOR DESTE TRABALHO e só fez o depósito em nome de outra pessoa, ENCAMINHE ESTA MENSAGEM À AUTORIA. Apenas a autoria deve responder ao pedido de cópia.
+
+SE VOCÊ É AUTOR DESTE TRABALHO, obrigado pela colaboração!
+
+Em caso de dúvida sobre este pedido, escreva para ${params[10]}.
+
+Equipe do ${config.get('dspace.name')}

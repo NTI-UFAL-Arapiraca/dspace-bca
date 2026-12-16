@@ -1,0 +1,19 @@
+## Aviso de depósito aprovado e publicado
+##
+## {0}  título do depósito
+## {1}  nome da coleção
+## {2}  handle
+##
+#set($subject = "${config.get('dspace.name')}: seu trabalho foi publicado")
+
+Seu depósito foi aprovado e publicado no ${config.get('dspace.name')}.
+
+Título:   ${params[0]}
+Coleção:  ${params[1]}
+
+Link permanente (use ao citar ou divulgar o trabalho):
+${params[2]}
+
+Obrigado!
+
+Equipe do ${config.get('dspace.name')}

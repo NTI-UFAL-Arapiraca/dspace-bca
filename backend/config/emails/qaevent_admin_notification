@@ -1,0 +1,15 @@
+## E-mail que avisa a administração de um novo pedido de retirada ou reinclusão.
+##
+## Parâmetros: {0} tipo do pedido (tópico)
+##             {1} id do recurso
+##             {2} motivo
+##
+#set($subject = "${config.get('dspace.name')}: pedido de ${params[0]} registrado")
+
+Detalhes do pedido:
+
+Tipo: ${params[0]}
+Item: ${params[1]}
+Motivo: ${params[2]}
+
+Equipe do ${config.get('dspace.name')}

@@ -1,0 +1,25 @@
+## Enviado a quem pediu cópia de um documento restrito quando o pedido é aceito.
+##
+## Parâmetros:
+##  {0} nome de quem pediu
+##  {1} URL do handle do item
+##  {2} título do item
+##  {3} nome de quem respondeu
+##  {4} e-mail de quem respondeu (não usado)
+##  {5} mensagem de quem respondeu
+#set($subject = "${config.get('dspace.name')}: sua cópia de “${params[2]}” está em anexo")
+Olá, ${params[0]}.
+
+${params[3]} aceitou seu pedido de cópia do(s) arquivo(s) do trabalho abaixo. Os arquivos estão em anexo.
+
+    ${params[2]}
+    ${params[1]}
+#if( $params[5] )
+
+Mensagem de ${params[3]}:
+
+${params[5]}
+#end
+
+Atenciosamente,
+Equipe do ${config.get('dspace.name')}

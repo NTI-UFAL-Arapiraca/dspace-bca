@@ -1,0 +1,18 @@
+## E-mail enviado a quem tenta se cadastrar com uma conta ORCID.
+##
+## Parâmetros: {0} URL especial de cadastro
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: conclua seu cadastro")
+#set($phone = ${config.get('mail.message.helpdesk.telephone')})
+Para concluir o cadastro de uma conta no ${config.get('dspace.name')}, abra o link abaixo:
+
+  ${params[0]}
+
+Se precisar de ajuda com sua conta, escreva para ${config.get('mail.helpdesk')}
+#if( $phone )
+ou ligue para ${phone}.
+#end
+
+Equipe do ${config.get('dspace.name')}

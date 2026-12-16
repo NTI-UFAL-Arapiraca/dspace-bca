@@ -1,0 +1,9 @@
+## E-mail enviado pelo comando healthcheck ao endereço indicado em -e.
+##
+## Parâmetros: {0} saída do comando healthcheck
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: verificação do repositório")
+A verificação do repositório terminou com a seguinte saída:
+
+${params[0]}

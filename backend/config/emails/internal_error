@@ -1,0 +1,24 @@
+## E-mail enviado ao endereço designado quando ocorre um erro interno no servidor.
+##
+## Parâmetros: {0} URL do servidor DSpace
+##             {1} data e hora
+##             {2} id da sessão
+##             {3} URL e parâmetros HTTP, se houver
+##             {4} pilha da exceção
+##             {5} dados do usuário
+##             {6} endereço IP
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: erro interno no servidor")
+Ocorreu um erro interno no servidor em ${params[0]}:
+
+Data:        ${params[1]}
+Sessão:      ${params[2]}
+Usuário:     ${params[5]}
+Endereço IP: ${params[6]}
+
+${params[3]}
+
+Exceção:
+${params[4]}

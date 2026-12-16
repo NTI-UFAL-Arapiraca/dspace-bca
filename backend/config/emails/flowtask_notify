@@ -1,0 +1,23 @@
+## Relatório de tarefa de curadoria executada no fluxo de revisão
+##
+## {0}  título do depósito
+## {1}  nome da coleção
+## {2}  nome de quem depositou
+## {3}  nome da tarefa executada
+## {4}  resultado da tarefa
+## {5}  ação tomada no fluxo
+##
+#set($subject = "${config.get('dspace.name')}: relatório de curadoria")
+
+Título:          ${params[0]}
+Coleção:         ${params[1]}
+Depositado por:  ${params[2]}
+
+A tarefa de curadoria ${params[3]} foi executada
+com o seguinte resultado:
+
+${params[4]}
+
+Ação tomada no depósito: ${params[5]}
+
+Equipe do ${config.get('dspace.name')}

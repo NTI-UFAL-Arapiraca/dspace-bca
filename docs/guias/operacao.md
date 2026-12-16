@@ -29,7 +29,7 @@ docker compose --env-file .env -p d10 \
 | Mudança | Recriar |
 | --- | --- |
 | Só o YAML da interface | `dspace-angular` |
-| Configuração do backend ou arquivo GeoLite2 | `dspace` |
+| Configuração do backend, modelos de e-mail ou arquivo GeoLite2 | `dspace` |
 | Patches ou `frontend/overrides/` (local) | `up -d --build` |
 
 ### Trocar o prefixo público do backend
@@ -233,6 +233,28 @@ Confira que somente o proxy publica a porta 80. Mudanças no Nginx exigem
 `config --quiet` não verifica DNS, TLS, SMTP nem permissões nos volumes.
 Responsabilidades de cada componente na
 [referência de implantação](../referencia/implantacao.md).
+
+## Testar modelos de e-mail
+
+Os modelos de `backend/config/emails/` ([referência](../referencia/emails.md))
+podem ser conferidos sem enviar mensagens: o script abaixo renderiza cada um
+com parâmetros fictícios e imprime assunto, tipo e corpo. Ele sai com código
+1 se algum modelo tiver erro de sintaxe Velocity.
+
+```bash
+docker compose --env-file .env -p d10 \
+  -f docker-compose-dist.yml -f docker-compose-rest.yml -f docker-compose-prod.yml \
+  cp tests/backend/render-emails.jsh dspace:/tmp/render-emails.jsh
+
+docker compose --env-file .env -p d10 \
+  -f docker-compose-dist.yml -f docker-compose-rest.yml -f docker-compose-prod.yml \
+  exec -e mail__P__server__P__disabled=true dspace sh -c \
+  'CP=$(ls /dspace/lib/*.jar | tr "\n" ":"); cd /tmp && jshell -R-Ddspace.dir=/dspace --class-path "$CP" /tmp/render-emails.jsh'
+```
+
+`mail__P__server__P__disabled=true` vale só para esse processo; o serviço
+continua enviando normalmente. No ambiente local, use o projeto e os arquivos
+Compose de desenvolvimento. Para um envio real, use `dspace test-email`.
 
 ## Conta com senha inicial sem SMTP
 

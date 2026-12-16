@@ -1,0 +1,15 @@
+## E-mail enviado quando uma exportação de itens pedida pela interface falha.
+##
+## Parâmetros: {0} o erro da exportação
+##             {1} a URL da página de contato
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: não foi possível concluir a exportação")
+A exportação de itens que você pediu não foi concluída pelo seguinte motivo:
+ ${params[0]}
+
+Para mais informações, fale com a administração do repositório:
+ ${params[1]}
+
+Equipe do ${config.get('dspace.name')}

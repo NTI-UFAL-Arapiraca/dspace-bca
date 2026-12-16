@@ -1,0 +1,22 @@
+## E-mail enviado ao endereço designado quando uma coleta (harvesting) falha.
+##
+## Parâmetros: {0} id da coleção
+##             {1} data e hora
+##             {2} indicador de situação
+##             {3} mensagem da exceção
+##             {4} pilha da exceção
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: falha na coleta")
+A coleta da coleção ${params[0]} falhou:
+
+Data:       	${params[1]}
+Situação:   	${params[2]}
+
+${params[3]}
+
+Exceção:
+${params[4]}
+
+Equipe do ${config.get('dspace.name')}

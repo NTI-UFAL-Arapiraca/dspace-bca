@@ -1,0 +1,15 @@
+## E-mail enviado a quem iniciou uma importação em lote que falhou.
+##
+## Parâmetros: {0} o erro da importação
+##             {1} a URL da página de contato
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: importação em lote não concluída")
+A importação em lote que você iniciou pela interface do repositório não foi concluída pelo seguinte motivo:
+ ${params[0]}
+
+Para mais informações, fale com a administração do repositório:
+ ${params[1]}
+
+Equipe do ${config.get('dspace.name')}

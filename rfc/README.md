@@ -40,6 +40,7 @@ de contexto para reaplicar e revisar essas diferenças ao atualizar as imagens.
 | [0032](0032-cursos-e-colecoes-sem-arvore.md) | Listar cursos e coleções por unidade e nível, sem árvore expansível e sem depender de nomes. |
 | [0033](0033-documentos-administrativos-restritos.md) | Guardar termos, atas e fichas do legado em um bundle lido só por administradores. |
 | [0034](0034-metricas-internas-dspace.md) | Coletar métricas da infraestrutura em outra VM por HTTPS autenticado. |
+| [0035](0035-modelos-de-email-em-portugues.md) | Traduzir os modelos de e-mail para pt-BR, em texto puro, e guardar a proposta em HTML. |
 
 Uma nova alteração por override deve incluir sua RFC neste índice no mesmo
 commit. Cada RFC deve identificar arquivos, consequência operacional e testes.

@@ -1,0 +1,12 @@
+## E-mail enviado a quem iniciou uma importação em lote concluída.
+##
+## Parâmetros: {0} o caminho do mapfile criado pela importação
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: importação em lote concluída")
+A importação em lote que você iniciou pela interface do repositório foi concluída.
+
+O mapfile da importação está neste caminho: ${params[0]}
+
+Equipe do ${config.get('dspace.name')}

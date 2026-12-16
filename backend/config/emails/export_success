@@ -1,0 +1,16 @@
+## E-mail enviado quando uma exportação de itens ou coleção fica pronta.
+##
+## Parâmetros: {0} URL de download
+##             {1} horas em que o arquivo fica disponível (configurável)
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: sua exportação está pronta")
+A exportação de itens que você pediu ao repositório está pronta para download.
+
+Baixe o arquivo compactado neste link:
+${params[0]}
+
+O arquivo fica disponível por pelo menos ${params[1]} horas.
+
+Equipe do ${config.get('dspace.name')}

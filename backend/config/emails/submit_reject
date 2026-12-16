@@ -1,0 +1,23 @@
+## Aviso de depósito devolvido
+##
+## {0}  título do depósito
+## {1}  nome da coleção
+## {2}  nome de quem devolveu
+## {3}  justificativa
+## {4}  link para a página "Meu DSpace"
+##
+#set($subject = "${config.get('dspace.name')}: seu depósito precisa de ajustes")
+
+Seu depósito foi devolvido pela revisão.
+
+Título:         ${params[0]}
+Coleção:        ${params[1]}
+Devolvido por:  ${params[2]}
+
+Justificativa:
+
+${params[3]}
+
+O depósito não foi apagado. Corrija o que foi pedido e envie de novo pela sua área no repositório: ${params[4]}
+
+Equipe do ${config.get('dspace.name')}

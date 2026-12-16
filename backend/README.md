@@ -30,6 +30,12 @@ de propriedades expostas e inclui `relationship.enable-virtual-metadata`.
 `crosswalks/oai/metadataFormats/xoai.xsl` publica no OAI somente os arquivos do
 bundle `ORIGINAL`.
 
+`config/emails/` traz os 32 modelos de e-mail do DSpace 10.1 traduzidos para
+pt-BR, em texto puro e com os mesmos parâmetros dos oficiais. O diretório é
+montado inteiro em `/dspace/config/emails` pelos serviços REST e CLI
+([referência](../docs/referencia/emails.md),
+[RFC 0035](../rfc/0035-modelos-de-email-em-portugues.md)).
+
 `config/item-submission.xml` liga a seção acadêmica à submissão e à edição.
 `config/spring/api/academic-discovery.xml` estende o mapa oficial de buscas
 com os quatro papéis e a busca pública `academic_works_search`, usada pelos

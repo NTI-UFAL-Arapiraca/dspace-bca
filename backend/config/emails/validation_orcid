@@ -1,0 +1,18 @@
+## E-mail enviado para confirmar o endereço de e-mail ligado a uma conta ORCID.
+##
+## Parâmetros: {0} URL especial de cadastro
+##
+## Veja org.dspace.core.Email para o formato deste arquivo.
+##
+#set($subject = "${config.get('dspace.name')}: confirme seu e-mail")
+#set($phone = ${config.get('mail.message.helpdesk.telephone')})
+Para confirmar seu e-mail e criar a conta, abra o link abaixo:
+
+  ${params[0]}
+
+Se precisar de ajuda com sua conta, escreva para ${config.get('mail.helpdesk')}
+#if( $phone )
+ou ligue para ${phone}.
+#end
+
+Equipe do ${config.get('dspace.name')}

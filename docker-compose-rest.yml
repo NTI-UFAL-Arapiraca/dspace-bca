@@ -95,6 +95,9 @@ services:
     - ./backend/config/item-submission.xml:/dspace/config/item-submission.xml:ro
     - ./backend/config/spring/api/academic-discovery.xml:/dspace/config/spring/api/academic-discovery.xml:ro
     - ./backend/config/registries/academic-metadata.xml:/dspace/config/registries/academic-metadata.xml:ro
+    # Modelos de e-mail traduzidos para pt-BR (RFC 0035). O diretório substitui o
+    # oficial por inteiro: ao atualizar o DSpace, compare com /dspace/config/emails.
+    - ./backend/config/emails:/dspace/config/emails:ro
     # MaxMind GeoLite2 is supplied by the operator and must not be committed.
     - type: bind
       source: ${GEOLITE2_CITY_DB_PATH:?Defina GEOLITE2_CITY_DB_PATH no .env}

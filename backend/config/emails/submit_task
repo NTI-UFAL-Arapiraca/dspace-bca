@@ -1,0 +1,26 @@
+## Aviso de nova tarefa no fluxo de revisão
+##
+## {0}  título do depósito
+## {1}  nome da coleção
+## {2}  nome de quem depositou
+## {3}  descrição da tarefa
+## {4}  link para a página "Meu DSpace"
+##
+#set($subject = "${config.get('dspace.name')}: nova tarefa de revisão")
+
+Um novo trabalho foi depositado numa coleção que você revisa:
+
+Título:          ${params[0]}
+Coleção:         ${params[1]}
+Depositado por:  ${params[2]}
+
+${params[3]}
+
+Para assumir a tarefa, abra sua área no repositório:
+${params[4]}
+
+Assuma a tarefa antes de começar, para que outra pessoa do grupo de revisão não faça o mesmo trabalho.
+
+Obrigado!
+
+Equipe do ${config.get('dspace.name')}
