@@ -177,5 +177,7 @@ rolam até a seção de resultados, respeitando a preferência por movimento
 reduzido. A URL continua compartilhável; Voltar restaura o filtro e a posição
 anterior. O patch `apply-person-search-navigation.mjs`, aplicado nas imagens de
 desenvolvimento e produção, coordena os resolvers, o indicador de carregamento
-e a rolagem. Nas demais páginas, a navegação sem âncora volta ao topo
-imediatamente, incluindo a abertura de um trabalho pela lista da página inicial.
+e a rolagem. Nas demais páginas, a navegação sem âncora volta ao topo já no
+início, antes de o indicador de carregamento encolher a página até o rodapé, e
+confirma o topo ao concluir; assim um trabalho aberto pela lista da página
+inicial não começa no rodapé no celular.

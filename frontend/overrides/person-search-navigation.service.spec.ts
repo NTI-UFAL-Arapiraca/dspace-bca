@@ -58,16 +58,23 @@ describe('Person search scrolling', () => {
     expect(results.scrollIntoView).not.toHaveBeenCalled();
   });
 
-  it('opens a work from the home page at the top without animating the scroll', () => {
+  it('opens a work from the home page at the top before the route loader shrinks the page', () => {
     router.url = '/home';
     const next = '/items/work-uuid';
     events.next(new NavigationStart(2, next));
-    events.next(new Scroll(new NavigationEnd(2, next, next), null, null));
     expect(viewport.scrollToPosition).toHaveBeenCalledOnceWith([0, 0], { behavior: 'instant' });
+    events.next(new Scroll(new NavigationEnd(2, next, next), null, null));
+    expect(viewport.scrollToPosition).toHaveBeenCalledTimes(2);
+    expect(viewport.scrollToPosition.calls.mostRecent().args).toEqual([[0, 0], { behavior: 'instant' }]);
+  });
+
+  it('keeps the profile position while a local search loads', () => {
+    events.next(new NavigationStart(2, profile + '?f.course=A,equals'));
+    expect(viewport.scrollToPosition).not.toHaveBeenCalled();
   });
 
   it('scrolls to an anchor when leaving the profile', () => {
-    const next = '/items/work-uuid';
+    const next = '/items/work-uuid#other-section';
     events.next(new NavigationStart(2, next));
     expect(service.isLocalSearch(2)).toBeFalse();
     events.next(new Scroll(new NavigationEnd(2, next, next), null, 'other-section'));

@@ -20,6 +20,7 @@ export class PersonSearchNavigationService {
       if (event instanceof NavigationStart) {
         this.navigationId = event.id;
         this.localSearch = isPersonSearchNavigation(this.router.url, event.url);
+        this.leavePage(event.url);
       } else if (event instanceof Scroll &&
           (this.navigationId === undefined || event.routerEvent.id === this.navigationId)) {
         this.scroll(event);
@@ -37,6 +38,18 @@ export class PersonSearchNavigationService {
       const reducedMotion = this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches;
       results.scrollIntoView({ behavior: reducedMotion ? 'instant' : behavior, block: 'start' });
       if (focus) results.focus({ preventScroll: true });
+    }
+  }
+
+  /**
+   * While the route resolves, DSpace hides the outlet and the page shrinks to
+   * the header, loader and footer, so the browser clamps the scroll near the
+   * footer. Going to the top before that keeps the new page from starting at
+   * the bottom on long mobile pages; the Scroll event still confirms it.
+   */
+  private leavePage(url: string): void {
+    if (!this.localSearch && !url.includes('#')) {
+      this.viewport.scrollToPosition([0, 0], { behavior: 'instant' });
     }
   }
 
