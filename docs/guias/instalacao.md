@@ -102,7 +102,8 @@ cp .env.production.example .env && chmod 600 .env
 
 Edite senhas, caminhos, SMTP e URLs públicas, sem sobrescrever senhas
 existentes com os valores do exemplo. Para SMTP autenticado, preencha
-`DSPACE_MAIL_USERNAME`, `DSPACE_MAIL_PASSWORD` e `DSPACE_MAIL_PORT` no `.env`.
+`DSPACE_MAIL_USERNAME`, `DSPACE_MAIL_PASSWORD`, `DSPACE_MAIL_PORT` e, se o
+provedor exigir TLS, `DSPACE_MAIL_EXTRAPROPERTIES` no `.env`.
 Ao alterar esses valores numa instalação existente, recrie o serviço `dspace`.
 Mantenha:
 

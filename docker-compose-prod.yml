@@ -14,6 +14,8 @@ services:
       mail__P__server__P__username: "${DSPACE_MAIL_USERNAME:-}"
       mail__P__server__P__password: "${DSPACE_MAIL_PASSWORD:-}"
       mail__P__server__P__port: "${DSPACE_MAIL_PORT:-25}"
+      # JavaMail properties, comma-separated, e.g. mail.smtp.ssl.enable=true for SMTPS on 465.
+      mail__P__extraproperties: "${DSPACE_MAIL_EXTRAPROPERTIES:-}"
   dspace-angular:
     # Production consumes the image published by .github/workflows/deploy.yml.
     # Remove the build inherited from docker-compose-dist.yml.

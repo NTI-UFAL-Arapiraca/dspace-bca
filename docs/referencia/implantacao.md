@@ -135,7 +135,12 @@ Os binds de produção exigem que `DSPACE_SAF_HOST_DIR` e o arquivo de
 Defina `DSPACE_MAIL_USERNAME` e `DSPACE_MAIL_PASSWORD` no `.env` privado para
 autenticar no SMTP, ou deixe ambos vazios para um relay sem autenticação.
 `DSPACE_MAIL_PORT` usa a porta 25 por padrão. Use a porta do provedor e
-configure `mail.extraproperties` no backend se ele exigir STARTTLS ou TLS.
+defina `DSPACE_MAIL_EXTRAPROPERTIES` (repassada a `mail.extraproperties`) se
+ele exigir TLS: `mail.smtp.ssl.enable=true` para SMTPS na porta 465, ou
+`mail.smtp.starttls.enable=true,mail.smtp.starttls.required=true` para
+STARTTLS na 587. A rede da instituição pode recusar saída nas portas 25 e
+587; `Connection refused` no `dspace test-email` indica bloqueio de rede,
+não credencial errada. Com Gmail, use a 465 com SSL.
 
 ## Contas e autenticação
 
