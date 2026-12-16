@@ -11,12 +11,6 @@ services:
       mail__P__admin: ${DSPACE_ADMIN_EMAIL:?Defina DSPACE_ADMIN_EMAIL}
       mail__P__server: ${DSPACE_MAIL_SERVER:?Defina DSPACE_MAIL_SERVER}
       mail__P__from__P__address: ${DSPACE_MAIL_FROM:?Defina DSPACE_MAIL_FROM}
-    volumes:
-      - type: bind
-        source: ${DSPACE_SAF_HOST_DIR:?Defina DSPACE_SAF_HOST_DIR para o diretorio SAF existente}
-        target: /dspace/saf_bundle
-        bind:
-          create_host_path: false
   dspace-angular:
     # Production consumes the image published by .github/workflows/deploy.yml.
     # Remove the build inherited from docker-compose-dist.yml.
@@ -55,3 +49,18 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
+
+# Armazenamento provisionado na importação de 14/12/2026.
+volumes:
+  assetstore:
+    external: true
+    name: d10_fresh_20261214_assetstore
+  pgdata:
+    external: true
+    name: d10_fresh_20261214_pgdata
+  sitemaps:
+    external: true
+    name: d10_fresh_20261214_sitemaps
+  solr_data:
+    external: true
+    name: d10_fresh_20261214_solr_data
