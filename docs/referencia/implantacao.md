@@ -132,8 +132,10 @@ quanto em `proxy/nginx.conf` ao perfil do acervo.
 Os binds de produção exigem que `DSPACE_SAF_HOST_DIR` e o arquivo de
 `GEOLITE2_CITY_DB_PATH` já existam. `DSPACE_MAIL_SERVER` identifica o SMTP,
 `DSPACE_MAIL_FROM` define o remetente e `DSPACE_ADMIN_EMAIL` define o contato.
-Porta, TLS e autenticação usam as propriedades `mail.*` do DSpace no
-ambiente do backend, conforme as exigências do provedor.
+Defina `DSPACE_MAIL_USERNAME` e `DSPACE_MAIL_PASSWORD` no `.env` privado para
+autenticar no SMTP, ou deixe ambos vazios para um relay sem autenticação.
+`DSPACE_MAIL_PORT` usa a porta 25 por padrão. Use a porta do provedor e
+configure `mail.extraproperties` no backend se ele exigir STARTTLS ou TLS.
 
 ## Contas e autenticação
 

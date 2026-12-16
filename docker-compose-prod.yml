@@ -11,6 +11,9 @@ services:
       mail__P__admin: ${DSPACE_ADMIN_EMAIL:?Defina DSPACE_ADMIN_EMAIL}
       mail__P__server: ${DSPACE_MAIL_SERVER:?Defina DSPACE_MAIL_SERVER}
       mail__P__from__P__address: ${DSPACE_MAIL_FROM:?Defina DSPACE_MAIL_FROM}
+      mail__P__server__P__username: "${DSPACE_MAIL_USERNAME:-}"
+      mail__P__server__P__password: "${DSPACE_MAIL_PASSWORD:-}"
+      mail__P__server__P__port: "${DSPACE_MAIL_PORT:-25}"
   dspace-angular:
     # Production consumes the image published by .github/workflows/deploy.yml.
     # Remove the build inherited from docker-compose-dist.yml.
