@@ -49,6 +49,13 @@ ambos deve ocorrer em conjunto. O PostgreSQL aplica `POSTGRES_PASSWORD`
 somente ao inicializar um volume vazio; mudar o `.env` depois não altera a
 senha persistida no banco.
 
+## Acesso ao PostgreSQL pelo servidor
+
+Em produção, `docker-compose-prod.yml` publica o PostgreSQL somente no
+loopback do servidor em `127.0.0.1:5432`.
+Os serviços na rede Docker usam `dspacedb:5432`. Aplicar a mudança recria
+o contêiner do banco e interrompe temporariamente as conexões.
+
 ## URLs públicas e proxy institucional
 
 **Endereço público** é o que aparece no navegador, mesmo quando o DNS só

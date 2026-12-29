@@ -2,6 +2,10 @@
 # Required variables make production fail during `docker compose config` if
 # public URLs, contact details, or the database password were not supplied.
 services:
+  dspacedb:
+    ports:
+      - "127.0.0.1:5432:5432"
+
   dspace:
     environment:
       dspace__P__server__P__url: ${DSPACE_SERVER_URL:?Defina DSPACE_SERVER_URL com a URL publica do backend}
