@@ -1,3 +1,4 @@
+import type { TextPart } from '../copy-text';
 import type { CitationMetadata } from './citation-metadata';
 
 const months = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
@@ -58,20 +59,43 @@ export function abntReference(work: CitationMetadata, accessed: Date): string {
 }
 
 /**
- * Splits a reference around the text that ABNT highlights: the journal of an
- * article, or the title without its subtitle. Works without authors are
- * entered by title, which takes no highlight.
+ * Text that ABNT highlights: the journal of an article, or the title without
+ * its subtitle. Works without authors are entered by title, which takes no
+ * highlight.
  */
-export function abntHighlight(reference: string, work: CitationMetadata): [string, string, string] {
+function highlightRange(reference: string, work: CitationMetadata): [number, number] | undefined {
   const titleStart = work.title && work.authors.length ?
     reference.indexOf(work.title, work.authors.map(authorName).join('; ').length) : -1;
   const isArticle = work.kind === 'article';
   const highlighted = isArticle ? work.journal : work.title?.split(':')[0];
   const start = isArticle && highlighted && titleStart >= 0 ?
     reference.indexOf(highlighted, titleStart + (work.title?.length ?? 0)) : titleStart;
-  if (!highlighted || start < 0) {
-    return [reference, '', ''];
+  return highlighted && start >= 0 ? [start, start + highlighted.length] : undefined;
+}
+
+/** The Latin word "campus" in the institution; titles keep their own text. */
+function campusRanges(reference: string, work: CitationMetadata): [number, number][] {
+  if (work.kind !== 'academic' || !work.publisher) {
+    return [];
   }
-  const end = start + highlighted.length;
-  return [reference.slice(0, start), reference.slice(start, end), reference.slice(end)];
+  const start = reference.lastIndexOf(work.publisher);
+  return start < 0 ? [] : [...work.publisher.matchAll(/\bcampus\b/gi)]
+    .map(({ index, 0: word }) => [start + index, start + index + word.length]);
+}
+
+/** Splits a reference into plain, bold (highlight) and italic (campus) parts. */
+export function abntParts(reference: string, work: CitationMetadata): TextPart[] {
+  const highlight = highlightRange(reference, work);
+  const marks: { range: [number, number]; mark: TextPart['mark'] }[] = [
+    ...(highlight ? [{ range: highlight, mark: 'strong' as const }] : []),
+    ...campusRanges(reference, work).map((range) => ({ range, mark: 'em' as const })),
+  ];
+  const parts: TextPart[] = [];
+  let position = 0;
+  for (const { range: [start, end], mark } of marks) {
+    parts.push({ text: reference.slice(position, start) }, { text: reference.slice(start, end), mark });
+    position = end;
+  }
+  parts.push({ text: reference.slice(position) });
+  return parts.filter(({ text }) => text);
 }

@@ -97,7 +97,21 @@
       @if (extension()) {
         <pre class="citation-result">{{ result() }}</pre>
       } @else {
-        <p class="citation-result">{{ resultParts()[0] }}<strong>{{ resultParts()[1] }}</strong>{{ resultParts()[2] }}</p>
+        <p class="citation-result">
+          @for (part of resultParts(); track $index) {
+            @switch (part.mark) {
+              @case ('strong') {
+                <strong>{{ part.text }}</strong>
+              }
+              @case ('em') {
+                <em>{{ part.text }}</em>
+              }
+              @default {
+                <span>{{ part.text }}</span>
+              }
+            }
+          }
+        </p>
       }
     }
   </div>

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { abntHighlight, abntReference } from '../../frontend/themes/custom/app/item-page/simple/work/citation/abnt-reference.ts';
+import { abntParts, abntReference } from '../../frontend/themes/custom/app/item-page/simple/work/citation/abnt-reference.ts';
 import {
   citationMetadata,
   missingCitationFields,
@@ -96,15 +96,38 @@ test('the ABNT highlight covers the title without subtitle, or the journal', () 
   const highlight = (fields) => {
     const work = citationMetadata('11', metadata(fields), link);
     const reference = abntReference(work, accessed);
-    const parts = abntHighlight(reference, work);
-    assert.equal(parts.join(''), reference);
-    return parts[1];
+    const parts = abntParts(reference, work);
+    assert.equal(parts.map(({ text }) => text).join(''), reference);
+    return parts.find(({ mark }) => mark === 'strong')?.text ?? '';
   };
   const base = { 'dc.type': 'TCC', 'dc.title': 'Silva: vida e obra', 'dc.contributor.author': 'Silva, Ana' };
   assert.equal(highlight(base), 'Silva');
   assert.equal(highlight({ ...base, 'dc.contributor.author': [] }), '');
   assert.equal(highlight({ ...base, 'dc.type': 'Artigo', 'oaire.citation.title': 'Revista' }), 'Revista');
   assert.equal(highlight({ ...base, 'dc.type': 'Artigo' }), '');
+});
+
+test('only the word campus of the institution is in italics', () => {
+  const fields = {
+    'dc.type': 'TCC',
+    'dc.title': 'O campus: um estudo',
+    'dc.contributor.author': 'Silva, Ana',
+    'dc.date.issued': '2025',
+  };
+  const collection = metadata({
+    'local.citation.institution': 'Universidade Federal de Alagoas, Campus Arapiraca',
+    'local.citation.place': 'Arapiraca',
+  });
+  const marked = (item) => {
+    const work = citationMetadata('12', metadata(item), 'https://example.org/campus/1', collection);
+    const reference = abntReference(work, accessed);
+    const parts = abntParts(reference, work);
+    assert.equal(parts.map(({ text }) => text).join(''), reference);
+    return parts.filter(({ mark }) => mark).map(({ text, mark }) => [mark, text]);
+  };
+  assert.deepEqual(marked(fields), [['strong', 'O campus'], ['em', 'Campus']]);
+  assert.deepEqual(marked({ ...fields, 'dc.contributor.author': [] }), [['em', 'Campus']]);
+  assert.deepEqual(marked({ ...fields, 'dc.type': 'Livros' }), [['strong', 'O campus']]);
 });
 
 test('a thesis uses structured program and institution and keeps defense separate', () => {

@@ -1,19 +1,25 @@
+/** Stretch of text, optionally shown in bold or italics. */
+export interface TextPart {
+  text: string;
+  mark?: 'strong' | 'em';
+}
+
 /**
  * Copies text to the clipboard. Uses the Clipboard API when the page runs in
  * a secure context and falls back to a hidden textarea otherwise (an http
  * address other than localhost, or a browser that refuses the API). Focus
  * returns to the element that had it. Resolves to whether the copy worked.
- * With `highlight` (text before, in and after it), rich editors also receive
- * the middle part in bold; the textarea fallback copies plain text.
+ * With marked `parts`, rich editors also receive the bold and italics; the
+ * textarea fallback copies plain text.
  */
-export async function copyText(text: string, doc: Document, highlight?: string[]): Promise<boolean> {
+export async function copyText(text: string, doc: Document, parts: TextPart[] = []): Promise<boolean> {
   const view = doc.defaultView;
   if (view?.isSecureContext && view.navigator.clipboard) {
     try {
-      if (highlight?.[1] && typeof ClipboardItem !== 'undefined') {
+      if (parts.some(({ mark }) => mark) && typeof ClipboardItem !== 'undefined') {
         await view.navigator.clipboard.write([new ClipboardItem({
           'text/plain': new Blob([text], { type: 'text/plain' }),
-          'text/html': new Blob([highlightedHtml(highlight, doc)], { type: 'text/html' }),
+          'text/html': new Blob([formattedHtml(parts, doc)], { type: 'text/html' }),
         })]);
       } else {
         await view.navigator.clipboard.writeText(text);
@@ -26,11 +32,17 @@ export async function copyText(text: string, doc: Document, highlight?: string[]
   return copyWithTextarea(text, doc);
 }
 
-function highlightedHtml([before, highlighted, after]: string[], doc: Document): string {
+function formattedHtml(parts: TextPart[], doc: Document): string {
   const paragraph = doc.createElement('p');
-  const strong = doc.createElement('strong');
-  strong.textContent = highlighted;
-  paragraph.append(before, strong, after);
+  for (const { text, mark } of parts) {
+    if (mark) {
+      const element = doc.createElement(mark);
+      element.textContent = text;
+      paragraph.append(element);
+    } else {
+      paragraph.append(text);
+    }
+  }
   return paragraph.outerHTML;
 }
 

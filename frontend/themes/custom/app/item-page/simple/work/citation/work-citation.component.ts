@@ -16,9 +16,12 @@ import { Item } from '@dspace/core/shared/item.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 
-import { copyText } from '../copy-text';
+import {
+  copyText,
+  TextPart,
+} from '../copy-text';
 import { permanentLink } from '../work-access-state';
-import { abntHighlight, abntReference } from './abnt-reference';
+import { abntParts, abntReference } from './abnt-reference';
 import {
   citationMetadata,
   missingCitationFields,
@@ -61,9 +64,9 @@ export class WorkCitationComponent implements OnChanges {
   readonly saved = computed(() => savedCitations(this.item().metadata));
   readonly savedCopy = signal<{ index: number; success: boolean } | undefined>(undefined);
   readonly resultCopy = signal<boolean | undefined>(undefined);
-  /** Text before, in and after the highlight that the ABNT reference requires. */
-  readonly resultParts = computed(() => this.style() === 'abnt' && this.output() === 'bibliography' ?
-    abntHighlight(this.result(), this.work()) : [this.result(), '', '']);
+  /** Result split by the bold and italics that the ABNT reference requires. */
+  readonly resultParts = computed<TextPart[]>(() => this.style() === 'abnt' && this.output() === 'bibliography' ?
+    abntParts(this.result(), this.work()) : [{ text: this.result() }]);
   readonly missing = computed(() => missingCitationFields(this.work(), this.style(), this.output()));
 
   private readonly doc = inject(DOCUMENT);

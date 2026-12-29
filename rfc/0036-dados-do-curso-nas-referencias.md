@@ -30,8 +30,8 @@ A coleção guarda os dados comuns aos seus trabalhos, em campos opcionais:
 - O tipo aparece sem sigla nem observações de suporte: “Trabalho de Conclusão
   de Curso”, “Dissertação”, “Tese”.
 - O título, sem subtítulo, sai em negrito na referência ABNT; em artigos, o
-  periódico. A cópia leva o negrito a editores de texto quando o navegador
-  permite.
+  periódico. A palavra “campus”, no nome da instituição, sai em itálico. A
+  cópia leva negrito e itálico a editores de texto quando o navegador permite.
 - Nada é inferido pelo nome da coleção na interface. Sem os campos, o aviso
   de dados ausentes permanece. É o caso de “Produção Acadêmica (Prof./Téc.)”,
   com trabalhos que podem ter sido defendidos em outras instituições.
