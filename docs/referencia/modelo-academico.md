@@ -45,6 +45,8 @@ copiar o exemplo `people-authority.cfg.example` manualmente para o container.
 | `backend/config/spring/api/academic-discovery.xml` | Acrescenta buscas por autoria, orientação, coorientação e banca, sem substituir as buscas oficiais, e a configuração de agregados com contagem por ano de publicação ([RFC 0025](../../rfc/0025-faceta-de-ano-de-publicacao.md)). |
 | `frontend/themes/custom/` | Mostra nomes com links, curso e campus nos trabalhos e perfil com titulação, contato, Lattes, resumo calculado e cinco abas de trabalhos. |
 
+O dropdown de `dc.type` usa `common_types` em `submission-forms.xml`. Os 19 valores vêm dos pacotes SAF da migração. “Memorial Acadêmico” substitui “Autobiografia (Trajetória Acadêmica e Profissional)” nas novas seleções. Os itens existentes exigem edição de metadados para adotar o novo valor.
+
 Os arquivos do backend são montados como somente leitura nos serviços
 `dspace` e `dspace-cli`. As classes dos plugins já pertencem ao DSpace;
 `MigrationPersonAuthority` é o nome que usamos para pesquisar registros

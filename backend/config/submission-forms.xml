@@ -1694,92 +1694,80 @@
 
         <value-pairs value-pairs-name="common_types" dc-term="type">
             <pair>
-                <displayed-value>Animation</displayed-value>
-                <stored-value>Animation</stored-value>
+                <displayed-value>Anais</displayed-value>
+                <stored-value>Anais</stored-value>
             </pair>
             <pair>
-                <displayed-value>Article</displayed-value>
-                <stored-value>Article</stored-value>
+                <displayed-value>Artigo</displayed-value>
+                <stored-value>Artigo</stored-value>
             </pair>
             <pair>
-                <displayed-value>Book</displayed-value>
-                <stored-value>Book</stored-value>
+                <displayed-value>Artigo científico</displayed-value>
+                <stored-value>Artigo científico</stored-value>
             </pair>
             <pair>
-                <displayed-value>Book chapter</displayed-value>
-                <stored-value>Book chapter</stored-value>
+                <displayed-value>Memorial Acadêmico</displayed-value>
+                <stored-value>Memorial Acadêmico</stored-value>
             </pair>
             <pair>
-                <displayed-value>Dataset</displayed-value>
-                <stored-value>Dataset</stored-value>
+                <displayed-value>Dissertação</displayed-value>
+                <stored-value>Dissertação</stored-value>
             </pair>
             <pair>
-                <displayed-value>Learning Object</displayed-value>
-                <stored-value>Learning Object</stored-value>
+                <displayed-value>E-book [recurso eletrônico]</displayed-value>
+                <stored-value>E-book [recurso eletrônico]</stored-value>
             </pair>
             <pair>
-                <displayed-value>Image</displayed-value>
-                <stored-value>Image</stored-value>
+                <displayed-value>ePUB  [recurso eletrônico]</displayed-value>
+                <stored-value>ePUB  [recurso eletrônico]</stored-value>
             </pair>
             <pair>
-                <displayed-value>Image, 3-D</displayed-value>
-                <stored-value>Image, 3-D</stored-value>
+                <displayed-value>Folheto [recurso eletrônico]</displayed-value>
+                <stored-value>Folheto [recurso eletrônico]</stored-value>
             </pair>
             <pair>
-                <displayed-value>Map</displayed-value>
-                <stored-value>Map</stored-value>
+                <displayed-value>Livros</displayed-value>
+                <stored-value>Livros</stored-value>
             </pair>
             <pair>
-                <displayed-value>Musical Score</displayed-value>
-                <stored-value>Musical Score</stored-value>
+                <displayed-value>Material Institucional</displayed-value>
+                <stored-value>Material Institucional</stored-value>
             </pair>
             <pair>
-                <displayed-value>Plan or blueprint</displayed-value>
-                <stored-value>Plan or blueprint</stored-value>
+                <displayed-value>Monografia</displayed-value>
+                <stored-value>Monografia</stored-value>
             </pair>
             <pair>
-                <displayed-value>Preprint</displayed-value>
-                <stored-value>Preprint</stored-value>
+                <displayed-value>Outros</displayed-value>
+                <stored-value>Outros</stored-value>
             </pair>
             <pair>
-                <displayed-value>Presentation</displayed-value>
-                <stored-value>Presentation</stored-value>
+                <displayed-value>Periódicos</displayed-value>
+                <stored-value>Periódicos</stored-value>
             </pair>
             <pair>
-                <displayed-value>Recording, acoustical</displayed-value>
-                <stored-value>Recording, acoustical</stored-value>
+                <displayed-value>Produto Técnico Tecnológico (PTT)</displayed-value>
+                <stored-value>Produto Técnico Tecnológico (PTT)</stored-value>
             </pair>
             <pair>
-                <displayed-value>Recording, musical</displayed-value>
-                <stored-value>Recording, musical</stored-value>
+                <displayed-value>Software / Aplicativos [recurso eletrônico]</displayed-value>
+                <stored-value>Software / Aplicativos [recurso eletrônico]</stored-value>
             </pair>
             <pair>
-                <displayed-value>Recording, oral</displayed-value>
-                <stored-value>Recording, oral</stored-value>
+                <displayed-value>TCC - Trabalho de Conclusão de Curso</displayed-value>
+                <stored-value>TCC - Trabalho de Conclusão de Curso</stored-value>
             </pair>
             <pair>
-                <displayed-value>Software</displayed-value>
-                <stored-value>Software</stored-value>
+                <displayed-value>Tese</displayed-value>
+                <stored-value>Tese</stored-value>
             </pair>
             <pair>
-                <displayed-value>Technical Report</displayed-value>
-                <stored-value>Technical Report</stored-value>
+                <displayed-value>Tese (Disponível apenas na versão impressa)</displayed-value>
+                <stored-value>Tese (Disponível apenas na versão impressa)</stored-value>
             </pair>
             <pair>
-                <displayed-value>Thesis</displayed-value>
-                <stored-value>Thesis</stored-value>
-            </pair>
-            <pair>
-                <displayed-value>Video</displayed-value>
-                <stored-value>Video</stored-value>
-            </pair>
-            <pair>
-                <displayed-value>Working Paper</displayed-value>
-                <stored-value>Working Paper</stored-value>
-            </pair>
-            <pair>
-                <displayed-value>Other</displayed-value>
-                <stored-value>Other</stored-value>
+                <displayed-value>Trabalho de Conclusão de Curso (TCC) - Documentário  [recurso eletrônico]</displayed-value>
+                <stored-value>Trabalho de Conclusão de Curso (TCC) - Documentário  [recurso eletrônico]</stored-value>
             </pair>
         </value-pairs>
 
