@@ -13,6 +13,8 @@ export interface CitationMetadata {
   year?: string;
   degree?: string;
   program?: string;
+  /** "Licenciatura em Pedagogia", or whichever of degree and program is recorded. */
+  course?: string;
   publisher?: string;
   place?: string;
   journal?: string;
@@ -50,13 +52,28 @@ function kindOf(type?: string): WorkKind {
   return 'other';
 }
 
-export function citationMetadata(id: string, metadata: MetadataMap, url: string, collectionProgram?: string): CitationMetadata {
+/** Type as written in a reference: no acronym, medium or availability remarks. */
+function academicType(type: string, isCourseCompletion: boolean): string {
+  if (isCourseCompletion) {
+    return 'Trabalho de Conclusão de Curso';
+  }
+  return type.replace(/\s*[([].*$/, '') || type;
+}
+
+/**
+ * Values recorded in the item prevail for degree, institution and city. The
+ * owning collection completes academic works only: an article or book kept in
+ * a course collection was not necessarily published by the institution.
+ */
+export function citationMetadata(id: string, metadata: MetadataMap, url: string, collection: MetadataMap = {}): CitationMetadata {
   const first = (...fields: string[]): string | undefined =>
     fields.flatMap((field) => values(metadata, field))[0];
 
   const types = values(metadata, 'dc.type');
   const type = types.find((value) => kindOf(value) !== 'other') ?? types[0];
   const kind = kindOf(type);
+  const ofCourse = (...fields: string[]): string | undefined => kind === 'academic' ?
+    fields.flatMap((field) => values(collection, field))[0] : undefined;
   const isCourseCompletion = /trabalho de conclusao|\btcc\b|bachelor thesis/.test(normalizeType(type));
   const authors = values(metadata, 'dc.contributor.author');
   const start = first('oaire.citation.startPage');
@@ -64,17 +81,23 @@ export function citationMetadata(id: string, metadata: MetadataMap, url: string,
   const pages = start && end && start !== end ? `${start}–${end}` : start ?? end;
   const doi = first('dc.identifier.doi')?.replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/i, '');
 
+  const degree = first('thesis.degree.name', 'dc.type.degree') ?? ofCourse('local.citation.degree');
+  const program = ofCourse('local.citation.program', 'local.program.name') ?? first('thesis.degree.discipline') ??
+    (isCourseCompletion ? first('local.course.name') : undefined);
+
   return {
     id,
     kind,
-    type,
+    type: type && kind === 'academic' ? academicType(type, isCourseCompletion) : type,
     title: first('dc.title'),
     authors: [...new Set(authors.length ? authors : values(metadata, 'dc.creator'))],
     year: first('dc.date.issued')?.match(/^\d{4}(?=$|-)/)?.[0],
-    degree: first('thesis.degree.name', 'dc.type.degree'),
-    program: collectionProgram || (first('thesis.degree.discipline') ?? (isCourseCompletion ? first('local.course.name') : undefined)),
-    publisher: kind === 'academic' ? first('thesis.degree.grantor', 'dc.publisher') : first('dc.publisher'),
-    place: first('dc.publisher.place'),
+    degree,
+    program,
+    course: [...new Set([degree, program].filter(Boolean))].join(' em ') || undefined,
+    publisher: kind === 'academic' ?
+      first('thesis.degree.grantor', 'dc.publisher') ?? ofCourse('local.citation.institution') : first('dc.publisher'),
+    place: first('dc.publisher.place') ?? ofCourse('local.citation.place'),
     journal: first('oaire.citation.title', 'journal.title', 'dc.relation.ispartof'),
     volume: first('oaire.citation.volume'),
     issue: first('oaire.citation.issue'),

@@ -75,7 +75,7 @@
       [label]="'repository.item.observations'"
       separator="<br>">
     </ds-generic-item-page-field>
-    <ds-work-citation [item]="object" [program]="programName"></ds-work-citation>
+    <ds-work-citation [item]="object" [collection]="owningCollection"></ds-work-citation>
     @if (geospatialItemPageFieldsEnabled) {
       <ds-geospatial-item-page-field [item]="object"
                                      [label]="'item.page.places'"

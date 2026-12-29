@@ -22,8 +22,7 @@ export function abntReference(work: CitationMetadata, accessed: Date): string {
 
   switch (work.kind) {
     case 'academic': {
-      const degree = [...new Set([work.degree, work.program].filter(Boolean))].join(' em ');
-      const academicType = work.type && degree ? `${work.type} (${degree})` : work.type;
+      const academicType = work.type && work.course ? `${work.type} (${work.course})` : work.type;
       const source = [work.publisher, work.place].filter(Boolean);
       if (source.length && work.year) {
         source.push(work.year);
@@ -56,4 +55,23 @@ export function abntReference(work: CitationMetadata, accessed: Date): string {
     parts.push(sentence(`Disponível em: ${work.url}`), sentence(`Acesso em: ${date}`));
   }
   return parts.filter(Boolean).join(' ');
+}
+
+/**
+ * Splits a reference around the text that ABNT highlights: the journal of an
+ * article, or the title without its subtitle. Works without authors are
+ * entered by title, which takes no highlight.
+ */
+export function abntHighlight(reference: string, work: CitationMetadata): [string, string, string] {
+  const titleStart = work.title && work.authors.length ?
+    reference.indexOf(work.title, work.authors.map(authorName).join('; ').length) : -1;
+  const isArticle = work.kind === 'article';
+  const highlighted = isArticle ? work.journal : work.title?.split(':')[0];
+  const start = isArticle && highlighted && titleStart >= 0 ?
+    reference.indexOf(highlighted, titleStart + (work.title?.length ?? 0)) : titleStart;
+  if (!highlighted || start < 0) {
+    return [reference, '', ''];
+  }
+  const end = start + highlighted.length;
+  return [reference.slice(0, start), reference.slice(start, end), reference.slice(end)];
 }

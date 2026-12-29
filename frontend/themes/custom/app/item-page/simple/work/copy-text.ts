@@ -3,18 +3,35 @@
  * a secure context and falls back to a hidden textarea otherwise (an http
  * address other than localhost, or a browser that refuses the API). Focus
  * returns to the element that had it. Resolves to whether the copy worked.
+ * With `highlight` (text before, in and after it), rich editors also receive
+ * the middle part in bold; the textarea fallback copies plain text.
  */
-export async function copyText(text: string, doc: Document): Promise<boolean> {
+export async function copyText(text: string, doc: Document, highlight?: string[]): Promise<boolean> {
   const view = doc.defaultView;
   if (view?.isSecureContext && view.navigator.clipboard) {
     try {
-      await view.navigator.clipboard.writeText(text);
+      if (highlight?.[1] && typeof ClipboardItem !== 'undefined') {
+        await view.navigator.clipboard.write([new ClipboardItem({
+          'text/plain': new Blob([text], { type: 'text/plain' }),
+          'text/html': new Blob([highlightedHtml(highlight, doc)], { type: 'text/html' }),
+        })]);
+      } else {
+        await view.navigator.clipboard.writeText(text);
+      }
       return true;
     } catch {
       // Permission denied or document not focused: try the fallback.
     }
   }
   return copyWithTextarea(text, doc);
+}
+
+function highlightedHtml([before, highlighted, after]: string[], doc: Document): string {
+  const paragraph = doc.createElement('p');
+  const strong = doc.createElement('strong');
+  strong.textContent = highlighted;
+  paragraph.append(before, strong, after);
+  return paragraph.outerHTML;
 }
 
 function copyWithTextarea(text: string, doc: Document): boolean {

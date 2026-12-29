@@ -27,7 +27,7 @@ test('academic references use the curated program name without adding the CAPES 
     'local.program.name': [{ value: 'Nome no item' }],
     'local.program.capes': [{ value: '26001012033P9' }],
     'thesis.degree.discipline': [{ value: 'Nome anterior' }],
-  }, '', 'Agricultura e Ambiente');
+  }, '', { 'local.program.name': [{ value: 'Agricultura e Ambiente' }] });
 
   const reference = abntReference(work, new Date(2026, 11, 4));
   assert.match(reference, /Dissertação \(Agricultura e Ambiente\)/);

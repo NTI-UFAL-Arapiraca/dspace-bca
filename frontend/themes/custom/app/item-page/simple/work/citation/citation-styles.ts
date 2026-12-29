@@ -19,7 +19,7 @@ function citationData(work: CitationMetadata) {
     title: work.title,
     author: work.authors.map(author),
     issued: work.year ? { 'date-parts': [[Number(work.year)]] } : undefined,
-    genre: work.kind === 'academic' ? [work.type, work.degree, work.program].filter(Boolean).join(', ') : undefined,
+    genre: work.kind === 'academic' ? [work.type, work.course].filter(Boolean).join(', ') : undefined,
     publisher: work.publisher,
     'publisher-place': work.place,
     'container-title': work.journal,

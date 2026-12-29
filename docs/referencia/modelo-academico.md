@@ -114,7 +114,14 @@ Vancouver e Nature, gerar referências ou citações no texto em vários idiomas
 e exportar arquivos BibTeX, BibLaTeX e RIS. Os campos ausentes são indicados
 conforme o tipo de documento e a saída.
 
-TCCs podem usar o curso cadastrado em `local.course.name`. Os modelos usam
+Grau, nome do curso, instituição e cidade vêm da coleção proprietária do
+trabalho acadêmico, nos campos `local.citation.degree`, `local.citation.program`,
+`local.citation.institution` e `local.citation.place`, salvo valor próprio do
+item para grau, instituição ou cidade. Sem o nome por extenso, vale
+`local.program.name`. Veja a
+[RFC 0036](../../rfc/0036-dados-do-curso-nas-referencias.md).
+
+Na falta desses campos, TCCs usam `local.course.name`. Os modelos usam
 o ano de publicação e os metadados bibliográficos disponíveis. A lista de
 lacunas é gerada na interface com base no registro entregue pela API.
 Veja a [RFC 0030](../../rfc/0030-citacoes-de-trabalhos.md).

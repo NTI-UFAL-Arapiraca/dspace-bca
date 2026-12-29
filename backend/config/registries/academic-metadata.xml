@@ -81,4 +81,28 @@
     <qualifier>level</qualifier>
     <scope_note>Nível do curso representado pela coleção: graduacao, graduacao-ead, mestrado, doutorado ou especializacao. Campo de coleção, usado para agrupar a página Cursos e coleções; não se aplica a itens.</scope_note>
   </dc-type>
+  <dc-type>
+    <schema>local</schema>
+    <element>citation</element>
+    <qualifier>degree</qualifier>
+    <scope_note>Grau conferido pelo curso da coleção, como Licenciatura, Bacharelado, Especialização ou Mestrado. Campo de coleção, usado nas referências geradas.</scope_note>
+  </dc-type>
+  <dc-type>
+    <schema>local</schema>
+    <element>citation</element>
+    <qualifier>program</qualifier>
+    <scope_note>Nome do curso por extenso para as referências geradas. Campo de coleção; quando vazio, vale local.program.name.</scope_note>
+  </dc-type>
+  <dc-type>
+    <schema>local</schema>
+    <element>citation</element>
+    <qualifier>institution</qualifier>
+    <scope_note>Instituição e unidade em que os trabalhos da coleção foram defendidos, como aparecem na referência. Campo de coleção.</scope_note>
+  </dc-type>
+  <dc-type>
+    <schema>local</schema>
+    <element>citation</element>
+    <qualifier>place</qualifier>
+    <scope_note>Cidade da instituição nas referências geradas. Campo de coleção.</scope_note>
+  </dc-type>
 </dspace-dc-types>

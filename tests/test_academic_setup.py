@@ -88,6 +88,8 @@ class AcademicSetupTests(unittest.TestCase):
             "local.course.name", "local.campus.name", "local.date.defense",
             "local.cnpq.area", "local.identifier.legacy", "local.person.degree",
             "local.program.name", "local.program.capes", "local.collection.level",
+            "local.citation.degree", "local.citation.program",
+            "local.citation.institution", "local.citation.place",
             "dc.contributor.coadvisor", "dc.contributor.referee",
             "dc.description.note", "person.identifier.lattes",
         }, set(fields))

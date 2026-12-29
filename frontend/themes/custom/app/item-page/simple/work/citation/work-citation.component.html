@@ -97,7 +97,7 @@
       @if (extension()) {
         <pre class="citation-result">{{ result() }}</pre>
       } @else {
-        <p class="citation-result">{{ result() }}</p>
+        <p class="citation-result">{{ resultParts()[0] }}<strong>{{ resultParts()[1] }}</strong>{{ resultParts()[2] }}</p>
       }
     }
   </div>

@@ -30,6 +30,8 @@ página.
 O modal lista os dados principais ausentes conforme o tipo do documento e a saída escolhida.
 TCCs podem usar `local.course.name` como nome do curso. Para teses e
 dissertações, o programa e o grau vêm de campos próprios quando disponíveis.
+Grau, curso, instituição e cidade cadastrados na coleção completam os
+trabalhos acadêmicos ([RFC 0036](0036-dados-do-curso-nas-referencias.md)).
 A data é de publicação. Campus, nome do curso e observações do legado
 permanecem metadados distintos de cidade, grau, programa e dados editoriais.
 

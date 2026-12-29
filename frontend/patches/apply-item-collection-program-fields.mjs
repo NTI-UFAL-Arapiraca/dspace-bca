@@ -26,10 +26,17 @@ const changes = [
     ['@for (mdField of form.fieldKeys; track mdField)', '@for (mdField of editableFieldKeys; track mdField)'],
   ]],
   ['metadata-field-selector/metadata-field-selector.component.ts', [
-    ['@Component({', `const COLLECTION_PROGRAM_FIELDS = new Set(['local.program.name', 'local.program.capes']);
+    ['@Component({', `const COLLECTION_ONLY_FIELDS = new Set([
+  'local.program.name',
+  'local.program.capes',
+  'local.citation.degree',
+  'local.citation.program',
+  'local.citation.institution',
+  'local.citation.place',
+]);
 
 export function isEditableMetadataField(dsoType: string, field: string): boolean {
-  return dsoType !== 'item' || !COLLECTION_PROGRAM_FIELDS.has(field);
+  return dsoType !== 'item' || !COLLECTION_ONLY_FIELDS.has(field);
 }
 
 @Component({`],

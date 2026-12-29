@@ -11,13 +11,14 @@ import {
   SimpleChanges,
   TemplateRef,
 } from '@angular/core';
+import { Collection } from '@dspace/core/shared/collection.model';
 import { Item } from '@dspace/core/shared/item.model';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { copyText } from '../copy-text';
 import { permanentLink } from '../work-access-state';
-import { abntReference } from './abnt-reference';
+import { abntHighlight, abntReference } from './abnt-reference';
 import {
   citationMetadata,
   missingCitationFields,
@@ -44,7 +45,8 @@ type GenerationState = 'ready' | 'loading' | 'failed';
 })
 export class WorkCitationComponent implements OnChanges {
   readonly item = input.required<Item>();
-  readonly program = input<string>();
+  /** Owning collection, whose course data completes academic references. */
+  readonly collection = input<Collection | null>();
   readonly styleGroups = citationStyleGroups;
   readonly languages = citationLanguages;
   readonly outputs = citationOutputs;
@@ -59,6 +61,9 @@ export class WorkCitationComponent implements OnChanges {
   readonly saved = computed(() => savedCitations(this.item().metadata));
   readonly savedCopy = signal<{ index: number; success: boolean } | undefined>(undefined);
   readonly resultCopy = signal<boolean | undefined>(undefined);
+  /** Text before, in and after the highlight that the ABNT reference requires. */
+  readonly resultParts = computed(() => this.style() === 'abnt' && this.output() === 'bibliography' ?
+    abntHighlight(this.result(), this.work()) : [this.result(), '', '']);
   readonly missing = computed(() => missingCitationFields(this.work(), this.style(), this.output()));
 
   private readonly doc = inject(DOCUMENT);
@@ -67,7 +72,7 @@ export class WorkCitationComponent implements OnChanges {
   private readonly work = computed(() => {
     const item = this.item();
     const uris = item.allMetadataValues('dc.identifier.uri').map((uri) => uri.trim());
-    return citationMetadata(item.uuid, item.metadata, permanentLink(uris, this.pageUrl()), this.program());
+    return citationMetadata(item.uuid, item.metadata, permanentLink(uris, this.pageUrl()), this.collection()?.metadata);
   });
   private dialog?: NgbModalRef;
   private generation = 0;
@@ -82,7 +87,7 @@ export class WorkCitationComponent implements OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.dialog && changes['program']) {
+    if (this.dialog && changes['collection']) {
       void this.generate();
     }
   }
@@ -188,7 +193,7 @@ export class WorkCitationComponent implements OnChanges {
 
   async copyResult(): Promise<void> {
     const request = ++this.resultCopyRequest;
-    const copied = await copyText(this.result(), this.doc);
+    const copied = await copyText(this.result(), this.doc, this.resultParts());
     if (request === this.resultCopyRequest) {
       this.resultCopy.set(copied);
     }

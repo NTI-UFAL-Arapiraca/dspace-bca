@@ -271,6 +271,28 @@ uv run --project ../dspace-migration python scripts/prepare_collection_levels.py
 Valores já preenchidos são mantidos, e nomes não reconhecidos ficam sem nível.
 Em coleções novas, escolha o **Nível do curso** no formulário da coleção.
 
+## Dados do curso nas referências
+
+As referências geradas usam o grau, o nome do curso, a instituição e a cidade
+cadastrados na coleção. A planilha `scripts/citacao-colecoes.csv`, separada por
+ponto e vírgula, traz a proposta para as coleções migradas. Peça à Biblioteca
+que a confira, em especial as linhas com `observacao`, antes de gravar.
+
+Registre os campos com o `registry-loader` ([metadados](#metadados-e-administrador))
+e confira `DSPACE_API_URL` no `.env` da migração, que define o destino. Sem
+`--apply`, o script apenas mostra o que faria.
+
+```bash
+uv run --project ../dspace-migration python scripts/prepare_collection_citations.py \
+  --env-file ../dspace-migration/.env
+uv run --project ../dspace-migration python scripts/prepare_collection_citations.py \
+  --env-file ../dspace-migration/.env --apply
+```
+
+Valores já preenchidos são mantidos; os diferentes da planilha aparecem como
+`diverge`. Células vazias são ignoradas. Depois da carga, ou em coleções novas,
+edite os campos no formulário da coleção.
+
 ## Programa de pós-graduação da coleção
 
 No formulário de edição da coleção, preencha **Programa de pós-graduação** e

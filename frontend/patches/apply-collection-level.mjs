@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-// Adds academic fields to the collection form (RFCs 0031 and 0032).
+// Adds academic fields to the collection form (RFCs 0031, 0032 and 0036).
 const [formDirectory] = process.argv.slice(2);
 if (!formDirectory) throw new Error('Usage: node apply-collection-level.mjs <collection-form directory>');
 
@@ -36,6 +36,10 @@ import { ComColFormComponent } from '../../shared/comcol/comcol-forms/comcol-for
           validators: { pattern: '^\\\\s*[0-9]{11}[Pp][0-9]\\\\s*$' },
           errorMessages: { pattern: 'collection.form.errors.programCapes.pattern' },
         }),
+        new DynamicInputModel({ id: 'citationDegree', name: 'local.citation.degree' }),
+        new DynamicInputModel({ id: 'citationProgram', name: 'local.citation.program' }),
+        new DynamicInputModel({ id: 'citationInstitution', name: 'local.citation.institution' }),
+        new DynamicInputModel({ id: 'citationPlace', name: 'local.citation.place' }),
       ];
       this.formModel = entityTypes.length === 0 ?`],
   ['[...collectionFormModels, this.submissionDefinitionSelection,', '[...collectionFormModels, ...academicFields, this.submissionDefinitionSelection,'],

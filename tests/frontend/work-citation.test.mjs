@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { abntReference } from '../../frontend/themes/custom/app/item-page/simple/work/citation/abnt-reference.ts';
+import { abntHighlight, abntReference } from '../../frontend/themes/custom/app/item-page/simple/work/citation/abnt-reference.ts';
 import {
   citationMetadata,
   missingCitationFields,
@@ -51,6 +51,60 @@ test('the migrated TCC uses its course and reports missing degree, institution a
   assert.match(reference, /\(Pedagogia\)\. Disponível/);
   assert.match(reference, /42\. Acesso em: 4 dez\. 2026\.$/);
   assert.doesNotMatch(reference, /2024|Unidade Educacional|Outro|Texto do legado/);
+});
+
+test('the owning collection completes a TCC with degree, institution and city', () => {
+  const collection = metadata({
+    'local.citation.degree': 'Licenciatura',
+    'local.citation.program': 'Ciências Biológicas',
+    'local.citation.institution': 'Universidade Federal de Alagoas, Campus Arapiraca, Unidade Educacional Penedo',
+    'local.citation.place': 'Penedo',
+  });
+  const fields = {
+    'dc.type': 'TCC - Trabalho de Conclusão de Curso',
+    'dc.title': 'Peixes: um estudo',
+    'dc.contributor.author': 'Silva, Ana',
+    'dc.date.issued': '2025',
+    'dc.format.extent': '45',
+    'local.course.name': 'Ciências Biológicas (U. E. Penedo)',
+  };
+  const work = citationMetadata('9', metadata(fields), link, collection);
+  assert.deepEqual(missingCitationFields(work, 'abnt'), []);
+  const reference = abntReference(work, accessed);
+  assert.ok(reference.startsWith('SILVA, Ana. Peixes: um estudo. 2025. 45 p. Trabalho de Conclusão de Curso ' +
+    '(Licenciatura em Ciências Biológicas) – Universidade Federal de Alagoas, Campus Arapiraca, ' +
+    'Unidade Educacional Penedo, Penedo, 2025. Disponível em:'), reference);
+  assert.doesNotMatch(reference, /TCC/);
+
+  const own = citationMetadata('9', metadata({ ...fields, 'thesis.degree.grantor': 'Outra universidade' }), link, collection);
+  assert.equal(own.publisher, 'Outra universidade');
+  const article = citationMetadata('9', metadata({ ...fields, 'dc.type': 'Artigo' }), link, collection);
+  assert.deepEqual([article.publisher, article.place, article.course], [undefined, undefined, undefined]);
+});
+
+test('academic types lose remarks about medium and availability', () => {
+  for (const [stored, expected] of [
+    ['Trabalho de Conclusão de Curso (TCC) - Documentário  [recurso eletrônico]', 'Trabalho de Conclusão de Curso'],
+    ['Tese (Disponível apenas na versão impressa)', 'Tese'],
+    ['Dissertação', 'Dissertação'],
+  ]) {
+    assert.equal(citationMetadata('10', metadata({ 'dc.type': stored }), link).type, expected);
+  }
+});
+
+test('the ABNT highlight covers the title without subtitle, or the journal', () => {
+  const highlight = (fields) => {
+    const work = citationMetadata('11', metadata(fields), link);
+    const reference = abntReference(work, accessed);
+    const parts = abntHighlight(reference, work);
+    assert.equal(parts.join(''), reference);
+    return parts[1];
+  };
+  const base = { 'dc.type': 'TCC', 'dc.title': 'Silva: vida e obra', 'dc.contributor.author': 'Silva, Ana' };
+  assert.equal(highlight(base), 'Silva');
+  assert.equal(highlight({ ...base, 'dc.contributor.author': [] }), '');
+  assert.equal(highlight({ ...base, 'dc.type': 'Artigo', 'oaire.citation.title': 'Revista' }), 'Revista');
+  assert.equal(highlight({ ...base, 'dc.type': 'Artigo' }), '');
 });
 
 test('a thesis uses structured program and institution and keeps defense separate', () => {

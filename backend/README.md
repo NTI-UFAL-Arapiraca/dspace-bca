@@ -63,6 +63,10 @@ o valor reúne código e nome da grande área CNPq legada.
 que a API informe quantos itens há em cada comunidade e coleção
 ([RFC 0032](../rfc/0032-cursos-e-colecoes-sem-arvore.md)).
 
+Os campos `local.citation.*` também são da coleção e completam as referências
+geradas para seus trabalhos acadêmicos
+([RFC 0036](../rfc/0036-dados-do-curso-nas-referencias.md)).
+
 A validação dos overrides e os comandos de atualização ficam no
 [guia de operação](../docs/guias/operacao.md). Mudanças de versão exigem
 reaplicar somente os overrides sobre a configuração oficial correspondente.
